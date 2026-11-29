@@ -48,6 +48,23 @@
       }
     }
 
+    // Compatibility tokens used by the existing section styles.
+    --color-bg-light: var(--color-background);
+    --color-bg-muted: var(--color-surface-input);
+    --color-text: var(--color-text-primary);
+    --color-text-dark: var(--color-text-primary);
+    --color-muted: var(--color-text-muted);
+    --color-border: var(--color-border-hover);
+    --color-white: var(--color-text-inverse);
+    --color-accent: var(--color-action-default);
+    --color-accent-hover: var(--color-action-pressed);
+    --color-teal: var(--color-action-default);
+    --color-overlay: rgb(0 0 0 / 55%);
+    --font-oswald: var(--font-family-base);
+    --font-open-sans: var(--font-family-base);
+    --section-spacing: var(--space-64);
+    --container-padding: var(--layout-margin);
+
     --layout-columns: var(--grid-mobile-columns);
     --layout-gutter: var(--grid-mobile-gutter);
     --layout-margin: var(--grid-mobile-margin);
