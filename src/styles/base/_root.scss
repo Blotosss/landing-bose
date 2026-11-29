@@ -1,0 +1,75 @@
+@use '../abstracts' as *;
+
+@layer base {
+  :root {
+    --font-family-base: #{$font-family-base};
+
+    @each $name, $value in $font-weights {
+      --font-weight-#{$name}: #{$value};
+    }
+
+    @each $name, $value in $colors {
+      --color-#{$name}: #{$value};
+    }
+
+    @each $name, $value in $spacing {
+      --space-#{$name}: #{$value};
+    }
+
+    @each $name, $value in $radii {
+      --radius-#{$name}: #{$value};
+    }
+
+    @each $name, $value in $shadows {
+      --shadow-#{$name}: #{$value};
+    }
+
+    @each $name, $value in $controls {
+      --control-#{$name}: #{$value};
+    }
+
+    @each $name, $properties in $typography {
+      @each $property, $value in $properties {
+        --type-#{$name}-#{$property}: #{$value};
+      }
+    }
+
+    @each $name, $value in $design-widths {
+      --design-width-#{$name}: #{$value};
+    }
+
+    @each $name, $value in $breakpoints {
+      --breakpoint-#{$name}: #{$value};
+    }
+
+    @each $name, $properties in $grids {
+      @each $property, $value in $properties {
+        --grid-#{$name}-#{$property}: #{$value};
+      }
+    }
+
+    --layout-columns: var(--grid-mobile-columns);
+    --layout-gutter: var(--grid-mobile-gutter);
+    --layout-margin: var(--grid-mobile-margin);
+    --heading-size: var(--type-heading-mobile-font-size);
+    --hero-size: var(--type-hero-mobile-font-size);
+    --category-size: var(--type-body-bold-font-size);
+
+    @include mq(tablet) {
+      --layout-columns: var(--grid-tablet-columns);
+      --layout-gutter: var(--grid-tablet-gutter);
+      --layout-margin: var(--grid-tablet-margin);
+      --heading-size: var(--type-heading-tablet-font-size);
+      --hero-size: var(--type-hero-tablet-font-size);
+      --category-size: var(--type-category-font-size);
+    }
+
+    @include mq(desktop) {
+      --layout-columns: var(--grid-desktop-columns);
+      --layout-gutter: var(--grid-desktop-gutter);
+      --layout-margin: var(--grid-desktop-margin);
+      --heading-size: var(--type-heading-desktop-font-size);
+      --hero-size: var(--type-hero-desktop-font-size);
+    }
+  }
+}

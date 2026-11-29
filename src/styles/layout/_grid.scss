@@ -1,0 +1,27 @@
+@layer layout {
+  .container {
+    width: calc(100% - 2 * var(--layout-margin));
+    max-width: var(--grid-desktop-reference-content-width);
+    margin-inline: auto;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(var(--layout-columns), minmax(0, 1fr));
+    column-gap: var(--layout-gutter);
+  }
+
+  .grid--debug {
+    --grid-column-width: calc(
+      (100% + var(--layout-gutter)) / var(--layout-columns) - var(--layout-gutter)
+    );
+
+    background-image: repeating-linear-gradient(
+      to right,
+      rgb(235 87 87 / 14%) 0,
+      rgb(235 87 87 / 14%) var(--grid-column-width),
+      transparent var(--grid-column-width),
+      transparent calc(var(--grid-column-width) + var(--layout-gutter))
+    );
+  }
+}

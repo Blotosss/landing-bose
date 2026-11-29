@@ -1,0 +1,11 @@
+@use '../abstracts' as *;
+
+@layer utilities {
+  .visually-hidden {
+    @include visually-hidden;
+  }
+
+  .is-hidden {
+    display: none;
+  }
+}

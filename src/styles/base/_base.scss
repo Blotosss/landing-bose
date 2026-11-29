@@ -1,0 +1,19 @@
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-family-base);
+    font-size: var(--type-body-font-size);
+    font-weight: var(--type-body-font-weight);
+    line-height: var(--type-body-line-height);
+    color: var(--color-text-primary);
+    background-color: var(--color-background);
+  }
+
+  body:has(.menu-toggle:checked) {
+    overflow: hidden;
+  }
+}

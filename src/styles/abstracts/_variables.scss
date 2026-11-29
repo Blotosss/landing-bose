@@ -1,0 +1,197 @@
+$colors: (
+  background: #fff,
+  text-primary: #292929,
+  text-secondary: #3e3e3e,
+  text-muted: #9fadc2,
+  text-placeholder: #7e7e83,
+  text-inverse: #fff,
+  surface-input: #f8f8fa,
+  surface-menu: #e8eff9,
+  action-default: #292929,
+  action-pressed: #111,
+  border-hover: #d5d7de,
+  border-focus: #292929,
+  icon-black: #000,
+);
+$font-family-base: ('Inter', sans-serif);
+$font-weights: (
+  regular: 400,
+  bold: 700,
+  extra-bold: 800,
+);
+$typography: (
+  hero-mobile: (
+    font-size: 32px,
+    font-weight: 800,
+    font-style: italic,
+    line-height: 1,
+    letter-spacing: -1.5px,
+  ),
+  hero-tablet: (
+    font-size: 40px,
+    font-weight: 800,
+    font-style: italic,
+    line-height: 1,
+    letter-spacing: -1.5px,
+  ),
+  hero-desktop: (
+    font-size: 48px,
+    font-weight: 800,
+    font-style: italic,
+    line-height: 1,
+    letter-spacing: -1.5px,
+  ),
+  heading-mobile: (
+    font-size: 32px,
+    font-weight: 700,
+    font-style: normal,
+    line-height: 1,
+    letter-spacing: -1.5px,
+  ),
+  heading-tablet: (
+    font-size: 40px,
+    font-weight: 700,
+    font-style: normal,
+    line-height: 1,
+    letter-spacing: -1.5px,
+  ),
+  heading-desktop: (
+    font-size: 48px,
+    font-weight: 700,
+    font-style: normal,
+    line-height: 1,
+    letter-spacing: -1.5px,
+  ),
+  category: (
+    font-size: 24px,
+    font-weight: 700,
+    font-style: normal,
+    line-height: 1.4,
+    letter-spacing: 0,
+  ),
+  body: (
+    font-size: 16px,
+    font-weight: 400,
+    font-style: normal,
+    line-height: 1.4,
+    letter-spacing: 0,
+  ),
+  body-long: (
+    font-size: 16px,
+    font-weight: 400,
+    font-style: normal,
+    line-height: 27px,
+    letter-spacing: 0,
+  ),
+  body-bold: (
+    font-size: 16px,
+    font-weight: 700,
+    font-style: normal,
+    line-height: 1.4,
+    letter-spacing: 0,
+  ),
+  button: (
+    font-size: 16px,
+    font-weight: 700,
+    font-style: normal,
+    line-height: 27px,
+    letter-spacing: 0,
+  ),
+  input: (
+    font-size: 14px,
+    font-weight: 400,
+    font-style: normal,
+    line-height: 20px,
+    letter-spacing: 0,
+  ),
+  contact-label: (
+    font-size: 14px,
+    font-weight: 400,
+    font-style: normal,
+    line-height: 1.4,
+    letter-spacing: 0,
+  ),
+  navigation: (
+    font-size: 22px,
+    font-weight: 700,
+    font-style: normal,
+    line-height: 22px,
+    letter-spacing: 2px,
+  ),
+  call-to-order: (
+    font-size: 12px,
+    font-weight: 700,
+    font-style: normal,
+    line-height: 16px,
+    letter-spacing: 2px,
+  ),
+);
+$spacing: (
+  0: 0,
+  8: 8px,
+  12: 12px,
+  14: 14px,
+  16: 16px,
+  20: 20px,
+  24: 24px,
+  32: 32px,
+  40: 40px,
+  48: 48px,
+  64: 64px,
+  72: 72px,
+  96: 96px,
+  120: 120px,
+);
+$radii: (
+  none: 0,
+  decorative: 2px,
+  textarea: 16px,
+  control: 40px,
+);
+$shadows: (
+  ui: none,
+);
+$reference-shadows: (
+  cursor: 0 1px 4px 0 rgb(0 0 0 / 25%),
+);
+$controls: (
+  input-height: 48px,
+  button-height: 56px,
+  input-padding-x: 16px,
+  input-padding-y: 14px,
+  button-padding-x: 48px,
+  border-width: 1px,
+  button-hover-border-width: 3px,
+);
+$design-widths: (
+  mobile: 320px,
+  tablet: 744px,
+  desktop: 1260px,
+);
+$breakpoints: (
+  tablet: 744px,
+  desktop: 1260px,
+);
+$grids: (
+  mobile: (
+    columns: 2,
+    gutter: 20px,
+    margin: 20px,
+    reference-content-width: 280px,
+    reference-column-width: 130px,
+  ),
+  tablet: (
+    columns: 6,
+    gutter: 24px,
+    margin: 72px,
+    reference-content-width: 600px,
+    reference-column-width: 80px,
+  ),
+  desktop: (
+    columns: 12,
+    gutter: 24px,
+    margin: 120px,
+    reference-content-width: 1020px,
+    reference-column-width: 63px,
+  ),
+);
