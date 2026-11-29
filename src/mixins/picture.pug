@@ -1,0 +1,21 @@
+mixin picture(name, alt, width, height, sizes, options = {})
+  - const widths = options.widths || [400, 800];
+  - const basePath = `/src/assets/images/${name}`;
+  - const avifSet = widths.map((w) => `${basePath}-${w}.avif ${w}w`).join(", ");
+  - const webpSet = widths.map((w) => `${basePath}-${w}.webp ${w}w`).join(", ");
+  - const fallbackWidth = widths[widths.length - 1];
+  - const isLazy = options.lazy !== false;
+
+  picture(class=options.pictureClass || false)
+    source(type="image/avif" srcset=avifSet sizes=sizes)
+    source(type="image/webp" srcset=webpSet sizes=sizes)
+    img(
+      class=options.class || false
+      src=`${basePath}-${fallbackWidth}.jpg`
+      alt=alt
+      width=width
+      height=height
+      loading=isLazy ? "lazy" : false
+      fetchpriority=options.priority || false
+      decoding="async"
+    )

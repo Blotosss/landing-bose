@@ -1,0 +1,11 @@
+include picture.pug
+
+mixin category-card(category)
+  article.category-card.grid&attributes(attributes)
+    each media in category.items
+      div(class=`category-card__media category-card__media--${media.modifier}`)
+        +picture(media.image, media.alt, media.modifier === "wide" ? 672 : 324, 320, media.sizes, {
+          widths: media.widths,
+          class: "category-card__img",
+        })
+    h3.category-card__title= category.title

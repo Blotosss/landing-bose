@@ -1,0 +1,16 @@
+include picture.pug
+
+mixin product-card(product)
+  article.product-card&attributes(attributes)
+    .product-card__media
+      +picture(
+        product.image,
+        product.alt,
+        324,
+        320,
+        "(min-width: 1260px) 324px, (min-width: 744px) 392px, 280px",
+        { widths: [400, 800], class: "product-card__img" },
+      )
+    h3.product-card__title= product.title
+    p.product-card__category= product.category
+    p.product-card__price= product.price
