@@ -1,0 +1,10 @@
+//- src/components/sections/hero.pug
+include ../../mixins/index.pug
+
+section#about.hero
+  .container.hero__container
+    h1.hero__title We're Keepsake, a digital &amp; branding agency
+    p.hero__text Specializing in web design, poster, motion video, based in London. We love to turn ideas into beautiful things.
+    .hero__buttons
+      +btn('See our works', '#works', 'primary')
+      +btn('Get in touch', '#contact', 'secondary')(aria-label='Get in touch with us')

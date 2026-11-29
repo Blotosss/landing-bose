@@ -1,0 +1,179 @@
+// src/styles/components/_works.scss
+@use '../abstracts' as *;
+
+.works {
+  padding-top: var(--section-spacing);
+  padding-bottom: var(--section-spacing);
+}
+
+.works-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: rem(12);
+
+  @include mq(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include mq(lg) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: rem(14);
+  }
+}
+
+.work-card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background-color: var(--color-bg-light);
+  aspect-ratio: 1 / 0.72;
+
+  @include mq(md) {
+    aspect-ratio: 1 / 0.79;
+  }
+
+  &:focus-visible {
+    @include focus-ring(var(--color-teal), 2px);
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: rem(20);
+    text-align: center;
+    background-color: var(--color-overlay);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  &:hover &__overlay,
+  &:focus-visible &__overlay,
+  &:focus-within &__overlay {
+    opacity: 1;
+  }
+
+  &__title {
+    margin-bottom: rem(8);
+    font-family: var(--font-oswald);
+    font-size: rem(16);
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    color: var(--color-white);
+    text-transform: uppercase;
+  }
+
+  &__divider {
+    width: rem(16);
+    height: rem(2);
+    margin-bottom: rem(8);
+    background-color: var(--color-accent);
+  }
+
+  &__category {
+    font-family: var(--font-oswald);
+    font-size: rem(12);
+    letter-spacing: 1px;
+    color: var(--color-teal);
+    text-transform: uppercase;
+  }
+
+  .plus-icon {
+    @include flex-center;
+
+    width: rem(44);
+    height: rem(44);
+    margin-bottom: rem(14);
+    font-size: rem(24);
+    font-weight: 400;
+    color: var(--color-white);
+    background-color: var(--color-teal);
+    border-radius: 50%;
+  }
+}
+
+// Portfolio filter logic
+[id='filter-all']:checked ~ .works-grid .work-card:nth-child(n + 6) {
+  display: none;
+}
+
+@include mq(md) {
+  [id='filter-all']:checked ~ .works-grid .work-card:nth-child(-n + 8) {
+    display: block;
+  }
+
+  [id='filter-all']:checked ~ .works-grid .work-card:nth-child(n + 9) {
+    display: none;
+  }
+}
+
+@include mq(lg) {
+  [id='filter-all']:checked ~ .works-grid .work-card:nth-child(n + 1) {
+    display: block;
+  }
+}
+
+[id='filter-branding']:checked ~ .works-grid .work-card[data-category='branding'] {
+  display: block;
+}
+
+[id='filter-branding']:checked ~ .works-grid .work-card:not([data-category='branding']) {
+  display: none;
+}
+
+[id='filter-identity']:checked ~ .works-grid .work-card[data-category='identity'] {
+  display: block;
+}
+
+[id='filter-identity']:checked ~ .works-grid .work-card:not([data-category='identity']) {
+  display: none;
+}
+
+[id='filter-print']:checked ~ .works-grid .work-card[data-category='print'] {
+  display: block;
+}
+
+[id='filter-print']:checked ~ .works-grid .work-card:not([data-category='print']) {
+  display: none;
+}
+
+[id='filter-web']:checked ~ .works-grid .work-card[data-category='web'] {
+  display: block;
+}
+
+[id='filter-web']:checked ~ .works-grid .work-card:not([data-category='web']) {
+  display: none;
+}
+
+[id='filter-motion']:checked ~ .works-grid .work-card[data-category='motion'] {
+  display: block;
+}
+
+[id='filter-motion']:checked ~ .works-grid .work-card:not([data-category='motion']) {
+  display: none;
+}
+
+.load-more-container {
+  margin-top: rem(32);
+  text-align: center;
+}
+
+.load-more-btn {
+  width: 100%;
+
+  @include mq(md) {
+    width: auto;
+  }
+}

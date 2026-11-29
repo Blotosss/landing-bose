@@ -1,0 +1,28 @@
+//- src/components/sections/journal.pug
+include ../../mixins/index.pug
+
+section#journal.journal
+  .container
+    .section-header
+      h2.section-title From the journal
+
+    .journal-grid
+      each article in journalArticles
+        article.journal-card
+          .journal-card__preview
+            +picture(
+              article.image,
+              article.alt,
+              150,
+              150,
+              '(min-width: 768px) 150px, 96px',
+              true,
+              'journal-card__img',
+            )
+          .journal-card__content
+            .journal-card__meta
+              | #{ article.date } /
+              span.journal-card__cat #{ article.category }
+            h3.journal-card__title #{ article.title }
+            p.journal-card__excerpt #{ article.excerpt }
+            a.journal-card__link(href='#journal') Read more &rarr;

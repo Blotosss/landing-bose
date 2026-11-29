@@ -1,0 +1,26 @@
+//- src/components/sections/works.pug
+include ../../mixins/index.pug
+
+section#works.works
+  .container
+    .section-header
+      h2.section-title Our awesome works
+
+    each cat in categories
+      input.filter-radio.u-visually-hidden(
+        type='radio',
+        name='work-filter',
+        id=`filter-${cat.id}`,
+        checked=cat.checked
+      )
+
+    .chips-container
+      each cat in categories
+        label.chip(for=`filter-${cat.id}`, class=`chip--${cat.id}`) #{ cat.title }
+
+    .works-grid
+      each work, i in works
+        +work-card(work, i >= 3)
+
+    .load-more-container
+      +btn('Load more works', null, 'secondary').load-more-btn

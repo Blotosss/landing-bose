@@ -1,0 +1,17 @@
+//- src/mixins/work-card.pug
+mixin work-card(work, isLazy = true)
+  .work-card(data-category=work.category, tabindex='0')&attributes(attributes)
+    +picture(
+      work.image,
+      work.alt,
+      800,
+      632,
+      '(min-width: 1280px) 357px, (min-width: 768px) 50vw, 100vw',
+      isLazy,
+      'work-card__img',
+    )
+    .work-card__overlay
+      +icon('plus')
+      h3.work-card__title #{ work.title }
+      .work-card__divider
+      span.work-card__category #{ work.categoryName }

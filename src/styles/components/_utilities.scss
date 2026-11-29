@@ -1,0 +1,10 @@
+// src/styles/components/_utilities.scss
+@use '../abstracts' as *;
+
+.u-visually-hidden {
+  @include visually-hidden;
+}
+
+.u-text-center {
+  text-align: center;
+}

@@ -1,0 +1,29 @@
+// src/styles/components/_back-to-top.scss
+@use '../abstracts' as *;
+
+.back-to-top {
+  @include flex-center;
+
+  position: fixed;
+  right: rem(24);
+  bottom: rem(24);
+  z-index: 999;
+  width: rem(44);
+  height: rem(44);
+  color: var(--color-white);
+  background-color: var(--color-accent);
+  border-radius: 50%;
+  box-shadow: 0 rem(4) rem(12) rgb(0 0 0 / 15%);
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+
+  &:hover {
+    background-color: var(--color-accent-hover);
+    transform: translateY(rem(-2));
+  }
+
+  &:focus-visible {
+    @include focus-ring(var(--color-teal), 2px);
+  }
+}

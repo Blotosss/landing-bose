@@ -1,0 +1,50 @@
+// src/styles/components/_btn.scss
+@use '../abstracts' as *;
+
+.btn {
+  display: inline-flex;
+  gap: rem(8);
+  align-items: center;
+  justify-content: center;
+  padding: rem(14) rem(28);
+  font-family: var(--font-oswald);
+  font-size: rem(12);
+  font-weight: 400;
+  letter-spacing: 1px;
+  cursor: pointer;
+  border-radius: 0;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    outline-color 0.2s;
+  text-transform: uppercase;
+
+  &:focus-visible {
+    @include focus-ring(var(--color-teal), 2px);
+  }
+
+  &--primary {
+    color: var(--color-white);
+    background-color: var(--color-accent);
+
+    &:hover {
+      background-color: var(--color-accent-hover);
+    }
+  }
+
+  &--secondary {
+    color: var(--color-text-dark);
+    background-color: transparent;
+    border: 1px solid var(--color-border);
+
+    &:hover {
+      background-color: var(--color-bg-light);
+      border-color: var(--color-muted);
+    }
+  }
+
+  @include mq(md) {
+    font-size: rem(13);
+  }
+}

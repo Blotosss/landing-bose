@@ -1,0 +1,30 @@
+// src/styles/components/_cta.scss
+@use '../abstracts' as *;
+
+.cta {
+  padding-top: var(--section-spacing);
+  padding-bottom: var(--section-spacing);
+  background-color: var(--color-white);
+
+  &__title {
+    margin-bottom: rem(24);
+    font-family: var(--font-oswald);
+    font-size: rem(22);
+    font-weight: 300;
+    letter-spacing: 3px;
+    color: var(--color-text-dark);
+    text-transform: uppercase;
+
+    @include mq(md) {
+      font-size: rem(24);
+    }
+
+    @include mq(lg) {
+      font-size: rem(28);
+    }
+  }
+
+  &__btn {
+    padding: rem(14) rem(36);
+  }
+}

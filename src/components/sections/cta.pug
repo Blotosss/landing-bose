@@ -1,0 +1,9 @@
+//- src/components/sections/cta.pug
+include ../../mixins/index.pug
+
+section.cta
+  .container.u-text-center
+    h2.cta__title Would you love to work with us?
+    +btn(null, '#contact', 'primary').cta__btn
+      +icon('envelope')
+      span Contact us

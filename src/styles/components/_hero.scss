@@ -1,0 +1,63 @@
+// src/styles/components/_hero.scss
+@use '../abstracts' as *;
+
+.hero {
+  padding-top: var(--section-spacing);
+  padding-bottom: var(--section-spacing);
+  background-color: var(--color-bg-light);
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  &__title {
+    max-width: rem(760);
+    margin-bottom: rem(16);
+    font-family: var(--font-oswald);
+    font-size: rem(26);
+    font-weight: 300;
+    line-height: 1.25;
+    letter-spacing: 3px;
+    color: var(--color-text-dark);
+    text-transform: uppercase;
+
+    @include mq(md) {
+      font-size: rem(32);
+    }
+
+    @include mq(lg) {
+      font-size: rem(40);
+    }
+  }
+
+  &__text {
+    max-width: rem(620);
+    margin-bottom: rem(28);
+    font-size: rem(14);
+    line-height: rem(22);
+    color: var(--color-text);
+  }
+
+  &__buttons {
+    display: flex;
+    flex-direction: column;
+    gap: rem(12);
+    width: 100%;
+
+    .btn {
+      width: 100%;
+    }
+
+    @include mq(md) {
+      flex-direction: row;
+      gap: rem(16);
+      width: auto;
+
+      .btn {
+        width: auto;
+      }
+    }
+  }
+}

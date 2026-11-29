@@ -1,0 +1,48 @@
+//- src/components/header.pug
+include ../mixins/index.pug
+
+header.header
+  .container.header__container
+    a.logo(href='#top')
+      span.logo__k K
+      | eepsake
+
+    input#burger-toggle.burger-checkbox.u-visually-hidden(
+      type='checkbox',
+      aria-controls='mobile-nav',
+      aria-expanded='false'
+    )
+    label.burger-btn(for='burger-toggle', aria-label='Toggle navigation menu', tabindex='0')
+      span.burger-btn__line
+      span.burger-btn__line
+      span.burger-btn__line
+
+    nav.nav(aria-label='Main navigation')
+      ul.nav__list
+        each item in navigation
+          li.nav__item
+            a.nav__link(href=item.url, class={ 'nav__link--active': item.active }) #{ item.title }
+
+    a.favourites-btn(href='#works', aria-label='Favourites')
+      +icon('heart')
+
+    #mobile-nav.mobile-nav
+      ul.mobile-nav__list
+        each item in navigation
+          li.mobile-nav__item
+            a.mobile-nav__link(href=item.url, class={ 'mobile-nav__link--active': item.active }) #{ item.title }
+      .mobile-nav__actions
+        +btn('Contact us', '#contact', 'primary')
+        +btn('Favourites', '#works', 'secondary')
+      .mobile-contacts
+        a.mobile-contacts__item(href='mailto:hello@keepsake.agency') hello@keepsake.agency
+        a.mobile-contacts__item(href='tel:+442079460912') +44 20 7946 0912
+        .mobile-socials
+          each social in socials
+            a.mobile-socials__link(
+              href=social.url,
+              target='_blank',
+              rel='noopener',
+              aria-label=social.name
+            )
+              +icon(social.icon)
