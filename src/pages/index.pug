@@ -3,12 +3,10 @@ extends ../layouts/main.pug
 block content
   include ../data/bose.pug
   include ../components/header.pug
-  include ../components/sections/hero.pug
-  include ../components/sections/cta.pug
-  include ../components/sections/clients.pug
-  include ../components/sections/services.pug
-  include ../components/sections/stats.pug
-  include ../components/sections/works.pug
-  include ../components/sections/journal.pug
-  include ../components/sections/subscribe.pug
+  main
+    include ../components/sections/hero.pug
+    include ../components/sections/recommended.pug
+    include ../components/sections/categories.pug
+    include ../components/sections/benefits.pug
+    include ../components/sections/contact.pug
   include ../components/footer.pug

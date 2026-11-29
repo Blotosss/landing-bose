@@ -1,49 +1,34 @@
-//- src/components/header.pug
-include ../mixins/index.pug
+header.site-header#top
+  .container.site-header__inner
+    input#menu-toggle.menu-toggle(type='checkbox', aria-label='Open navigation menu')
+    label.menu-toggle__button(for='menu-toggle', aria-hidden='true')
+      span
+      span
+      span
 
-header.header
-  .container.header__container
-    a.logo(href='#top')
-      span.logo__k K
-      | eepsake
+    a.bose-logo(href='#top', aria-label='Bose home')
+      svg.bose-logo__mark(viewBox='0 0 191 24', aria-hidden='true')
+        use(href='#logo-bose')
 
-    input#burger-toggle.burger-checkbox.u-visually-hidden(
-      type='checkbox',
-      aria-controls='mobile-nav',
-      aria-expanded='false'
-    )
-    label.burger-btn(for='burger-toggle', aria-label='Toggle navigation menu', tabindex='0')
-      span.burger-btn__line
-      span.burger-btn__line
-      span.burger-btn__line
-
-    // Navigation – use navItems defined in bose.pug
-    nav.nav(aria-label='Main navigation')
-      ul.nav__list
+    nav.site-nav(aria-label='Main navigation')
+      ul.site-nav__list
         each item in navItems
-          li.nav__item
-            a.nav__link(href=item.href) #{ item.label }
+          li
+            a.site-nav__link(href=item.href)= item.label
 
-    a.favourites-btn(href='#works', aria-label='Favourites')
-      +icon('heart')
+    .site-actions
+      a.site-actions__link(href='#recommended', aria-label='Search Bose products')
+        svg(viewBox='0 0 24 24', aria-hidden='true')
+          circle(cx='10.8', cy='10.8', r='6.5')
+          path(d='m16 16 5 5')
+      a.site-actions__link(href='#recommended', aria-label='Shopping bag')
+        svg(viewBox='0 0 24 24', aria-hidden='true')
+          path(d='M5 8h14l1 13H4L5 8Z')
+          path(d='M9 9V6a3 3 0 0 1 6 0v3')
 
-    #mobile-nav.mobile-nav
-      ul.mobile-nav__list
+    nav#mobile-menu.mobile-menu(aria-label='Mobile navigation')
+      ul.mobile-menu__list
         each item in navItems
-          li.mobile-nav__item
-            a.mobile-nav__link(href=item.href) #{ item.label }
-      .mobile-nav__actions
-        +btn('Contact us', '#contact', 'primary')
-        +btn('Favourites', '#works', 'secondary')
-      .mobile-contacts
-        a.mobile-contacts__item(href='mailto:hello@keepsake.agency') hello@keepsake.agency
-        a.mobile-contacts__item(href='tel:+442079460912') +44 20 7946 0912
-        .mobile-socials
-          each social in socials
-            a.mobile-socials__link(
-              href=social.url,
-              target='_blank',
-              rel='noopener',
-              aria-label=social.name
-            )
-              +icon(social.icon)
+          li
+            a.mobile-menu__link(href=item.href)= item.label
+      a.mobile-menu__support(href='https://www.bose.com/support', target='_blank', rel='noopener') Visit Bose Support

@@ -1,26 +1,16 @@
-//- src/mixins/picture.pug
-mixin picture(name, alt, width, height, sizes, isLazy = true, imgClass = '')
-  - const defaultSizes = sizes || '(min-width: 1280px) 357px, (min-width: 768px) 50vw, 100vw';
-  - const isSmall = width <= 300;
-  - const wSmall = isSmall ? 150 : 400;
-  - const wLarge = isSmall ? 300 : 800;
+mixin picture(name, alt, width, height, sizes, options = {})
+  - const widths = options.widths || [400];
+  - const srcset = extension => widths.map(size => `/landing-bose/images/${name}-${size}.${extension} ${size}w`).join(', ');
+  - const fallbackWidth = widths[widths.length - 1];
   picture&attributes(attributes)
-    source(
-      type='image/avif',
-      srcset=`/src/assets/images/${name}-${wSmall}.avif ${wSmall}w, /src/assets/images/${name}-${wLarge}.avif ${wLarge}w`,
-      sizes=defaultSizes
-    )
-    source(
-      type='image/webp',
-      srcset=`/src/assets/images/${name}-${wSmall}.webp ${wSmall}w, /src/assets/images/${name}-${wLarge}.webp ${wLarge}w`,
-      sizes=defaultSizes
-    )
+    source(type='image/avif', srcset=srcset('avif'), sizes=sizes || '100vw')
+    source(type='image/webp', srcset=srcset('webp'), sizes=sizes || '100vw')
     img(
-      class=imgClass,
-      src=`/src/assets/images/${name}-${wLarge}.jpg`,
+      class=options.class || '',
+      src=`/landing-bose/images/${name}-${fallbackWidth}.jpg`,
       alt=alt,
       width=width,
       height=height,
-      loading=isLazy ? 'lazy' : false,
+      loading=options.loading || 'lazy',
       decoding='async'
     )

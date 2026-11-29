@@ -1,0 +1,10 @@
+include ../../mixins/product-card.pug
+
+section#recommended.recommended(aria-labelledby='recommended-title')
+  .container
+    .section-heading
+      p.section-heading__eyebrow Find your sound
+      h2#recommended-title.section-heading__title Recommended
+    .product-grid
+      each product in products
+        +product-card(product)

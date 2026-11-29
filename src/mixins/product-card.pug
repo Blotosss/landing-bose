@@ -1,16 +1,13 @@
 include picture.pug
 
 mixin product-card(product)
-  article.product-card&attributes(attributes)
-    .product-card__media
-      +picture(
-        product.image,
-        product.alt,
-        324,
-        320,
-        '(min-width: 1260px) 324px, (min-width: 744px) 392px, 280px',
-        { widths: [400, 800], class: 'product-card__img' },
-      )
-    h3.product-card__title= product.title
-    p.product-card__category= product.category
-    p.product-card__price= product.price
+  article.product-card
+    a.product-card__link(href='#contacts', aria-label=`Ask about ${product.title}`)
+      +picture(product.image, product.alt, 400, 400, '(min-width: 1260px) 30vw, (min-width: 744px) 33vw, 82vw', {
+        widths: [400],
+        class: 'product-card__img',
+      })
+      .product-card__details
+        h3.product-card__title= product.title
+        p.product-card__category= product.category
+        p.product-card__price= product.price

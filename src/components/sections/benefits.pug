@@ -1,0 +1,11 @@
+section#benefits.benefits(aria-labelledby='benefits-title')
+  .container
+    .benefits__intro
+      p.section-heading__eyebrow The Bose difference
+      h2#benefits-title.section-heading__title Why buy direct from Bose?
+    ul.benefits-grid
+      each benefit, index in benefitsList
+        li.benefit-card
+          span.benefit-card__number(aria-hidden='true')= `0${index + 1}`
+          h3.benefit-card__title= benefit.title
+          p.benefit-card__text= benefit.text

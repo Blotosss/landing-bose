@@ -1,10 +1,13 @@
-//- src/components/sections/hero.pug
-include ../../mixins/index.pug
+include ../../mixins/picture.pug
 
-section#about.hero
+section.hero(aria-labelledby='hero-title')
+  .hero__media
+    +picture('hero-bg', 'Woman wearing white Bose over-ear headphones', 1260, 945, '100vw', {
+      widths: [640, 1260, 2520],
+      class: 'hero__image',
+      loading: 'eager',
+    })
   .container.hero__container
-    h1.hero__title We're Keepsake, a digital &amp; branding agency
-    p.hero__text Specializing in web design, poster, motion video, based in London. We love to turn ideas into beautiful things.
-    .hero__buttons
-      +btn('See our works', '#works', 'primary')
-      +btn('Get in touch', '#contact', 'secondary')(aria-label='Get in touch with us')
+    .hero__copy
+      h1#hero-title.hero__title The world shades. Your music shines.
+      a.button.button--dark(href='#categories') Explore Bose audio
