@@ -17,20 +17,21 @@ header.header
       span.burger-btn__line
       span.burger-btn__line
 
+    // Navigation – use navItems defined in bose.pug
     nav.nav(aria-label='Main navigation')
       ul.nav__list
-        each item in navigation
+        each item in navItems
           li.nav__item
-            a.nav__link(href=item.url, class={ 'nav__link--active': item.active }) #{ item.title }
+            a.nav__link(href=item.href) #{ item.label }
 
     a.favourites-btn(href='#works', aria-label='Favourites')
       +icon('heart')
 
     #mobile-nav.mobile-nav
       ul.mobile-nav__list
-        each item in navigation
+        each item in navItems
           li.mobile-nav__item
-            a.mobile-nav__link(href=item.url, class={ 'mobile-nav__link--active': item.active }) #{ item.title }
+            a.mobile-nav__link(href=item.href) #{ item.label }
       .mobile-nav__actions
         +btn('Contact us', '#contact', 'primary')
         +btn('Favourites', '#works', 'secondary')
