@@ -1,0 +1,27 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .site-nav {
+    display: none;
+
+    &__list {
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 2.3vw, 34px);
+      list-style: none;
+    }
+
+    &__link {
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+  }
+
+  @include mq(md) {
+    .site-nav {
+      display: block;
+    }
+  }
+}

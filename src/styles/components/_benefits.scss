@@ -1,0 +1,23 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .benefits {
+    padding-block: 64px;
+
+    &__intro {
+      margin-bottom: 30px;
+    }
+  }
+
+  @include mq(md) {
+    .benefits {
+      padding-block: 84px;
+    }
+  }
+
+  @include mq(lg) {
+    .benefits {
+      padding-block: 100px;
+    }
+  }
+}

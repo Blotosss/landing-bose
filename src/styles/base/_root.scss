@@ -70,6 +70,11 @@
     --heading-size: var(--type-heading-mobile-font-size);
     --hero-size: var(--type-hero-mobile-font-size);
     --category-size: var(--type-body-bold-font-size);
+    --bose-black: #080808;
+    --bose-ink: #171717;
+    --bose-muted: #6b6b6b;
+    --bose-line: #dedede;
+    --bose-paper: #f4f4f4;
 
     @include mq(tablet) {
       --layout-columns: var(--grid-tablet-columns);

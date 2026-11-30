@@ -2,7 +2,7 @@ mixin picture(name, alt, width, height, sizes, options = {})
   - const widths = options.widths || [400];
   - const srcset = (extension) => widths.map((size) => `/landing-bose/images/${name}-${size}.${extension} ${size}w`).join(', ');
   - const fallbackWidth = widths[widths.length - 1];
-  picture&attributes(attributes)
+  picture(class=options.pictureClass || '')&attributes(attributes)
     source(type='image/avif', srcset=srcset('avif'), sizes=sizes || '100vw')
     source(type='image/webp', srcset=srcset('webp'), sizes=sizes || '100vw')
     img(

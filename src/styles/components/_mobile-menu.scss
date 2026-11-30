@@ -1,0 +1,44 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .mobile-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    padding: 25px 24px 28px;
+    background: #fff;
+    box-shadow: 0 16px 28px rgb(0 0 0 / 10%);
+
+    &__list {
+      display: grid;
+      gap: 18px;
+      margin: 0 0 24px;
+      padding: 0;
+      list-style: none;
+    }
+
+    &__link {
+      font-size: 18px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    &__support {
+      font-size: 14px;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+  }
+
+  .menu-toggle:checked ~ .mobile-menu {
+    display: block;
+  }
+
+  @include mq(md) {
+    .mobile-menu {
+      display: none;
+    }
+  }
+}

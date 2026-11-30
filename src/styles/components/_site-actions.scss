@@ -1,0 +1,26 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .site-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 13px;
+
+    &__link {
+      display: grid;
+      width: 28px;
+      height: 32px;
+      place-items: center;
+    }
+
+    &__icon {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentcolor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.6;
+    }
+  }
+}

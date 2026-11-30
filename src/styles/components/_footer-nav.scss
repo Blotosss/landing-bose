@@ -1,0 +1,15 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 24px;
+
+    &__link {
+      color: #e5e5e5;
+      font-size: 12px;
+      text-decoration: none;
+    }
+  }
+}

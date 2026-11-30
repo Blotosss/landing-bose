@@ -8,7 +8,11 @@ footer.site-footer
       1260,
       460,
       '100vw',
-      { widths: [640, 1260, 2520], class: 'footer-visual__image' },
+      {
+        widths: [640, 1260, 2520],
+        class: 'footer-visual__image',
+        pictureClass: 'footer-visual__picture',
+      },
     )
     .footer-visual__overlay
       p.footer-visual__eyebrow Bose
@@ -20,8 +24,8 @@ footer.site-footer
         svg.bose-logo__mark(viewBox='0 0 191 24', aria-hidden='true')
           use(href='#logo-bose')
       nav.footer-nav(aria-label='Footer navigation')
-        a(href='#recommended') Shop Bose
-        a(href='#categories') Browse categories
-        a(href='#benefits') Why buy direct
-        a(href='https://www.bose.com/support', target='_blank', rel='noopener') Support
+        a.footer-nav__link(href='#recommended') Shop Bose
+        a.footer-nav__link(href='#categories') Browse categories
+        a.footer-nav__link(href='#benefits') Why buy direct
+        a.footer-nav__link(href='https://www.bose.com/support', target='_blank', rel='noopener') Support
       p.site-footer__copyright © 2026 Bose Corporation. All rights reserved.

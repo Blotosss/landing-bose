@@ -1,0 +1,58 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .category-card {
+    min-width: 0;
+    background: #fff;
+
+    &__media {
+      display: grid;
+      height: 190px;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: 3px;
+      overflow: hidden;
+    }
+
+    &__image,
+    &__picture,
+    &__img {
+      width: 100%;
+      height: 100%;
+    }
+
+    &__img {
+      object-fit: cover;
+    }
+
+    &__image--narrow {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    &__title {
+      margin: 18px 18px 8px;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+
+    &__link {
+      display: inline-block;
+      margin: 0 18px 20px;
+      font-size: 12px;
+      font-weight: 700;
+      text-underline-offset: 4px;
+    }
+  }
+
+  @include mq(md) {
+    .category-card__media {
+      height: 150px;
+    }
+  }
+
+  @include mq(lg) {
+    .category-card__media {
+      height: 200px;
+    }
+  }
+}

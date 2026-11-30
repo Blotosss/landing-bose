@@ -1,0 +1,39 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .menu-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+
+    &__button {
+      display: flex;
+      width: 36px;
+      height: 36px;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    &__button .menu-toggle__line {
+      width: 21px;
+      height: 2px;
+      background: var(--bose-black);
+    }
+
+    &:focus-visible + .menu-toggle__button {
+      outline: 2px solid var(--bose-black);
+      outline-offset: 3px;
+    }
+  }
+
+  @include mq(md) {
+    .menu-toggle__button {
+      display: none;
+    }
+  }
+}

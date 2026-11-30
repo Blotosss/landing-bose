@@ -11,7 +11,11 @@ mixin category-card(category)
             media.modifier === 'wide' ? 680 : 400,
             320,
             media.sizes,
-            { widths: media.widths, class: 'category-card__img' },
+            {
+              widths: media.widths,
+              class: 'category-card__img',
+              pictureClass: 'category-card__picture',
+            },
           )
     h3.category-card__title= category.title
     a.category-card__link(href='#recommended') Shop now

@@ -1,0 +1,32 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .site-footer__main {
+    padding-block: 34px 24px;
+    color: white;
+    background: var(--bose-black);
+  }
+
+  .site-footer__grid {
+    display: grid;
+    justify-items: start;
+    gap: 26px;
+  }
+
+  .site-footer__copyright {
+    margin: 0;
+    color: #9f9f9f;
+    font-size: 11px;
+  }
+
+  @include mq(md) {
+    .site-footer__grid {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+
+    .site-footer__copyright {
+      grid-column: 1 / -1;
+    }
+  }
+}

@@ -1,0 +1,20 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .categories {
+    padding-block: 64px;
+    background: var(--bose-paper);
+  }
+
+  @include mq(md) {
+    .categories {
+      padding-block: 84px;
+    }
+  }
+
+  @include mq(lg) {
+    .categories {
+      padding-block: 100px;
+    }
+  }
+}

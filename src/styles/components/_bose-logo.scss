@@ -1,0 +1,33 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .bose-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-self: center;
+    color: var(--bose-black);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    text-decoration: none;
+
+    &__mark {
+      display: block;
+      width: 82px;
+      height: 16px;
+      fill: currentcolor;
+    }
+  }
+
+  .bose-logo--footer {
+    color: white;
+    justify-self: start;
+  }
+
+  @include mq(md) {
+    .bose-logo {
+      justify-self: start;
+    }
+  }
+}

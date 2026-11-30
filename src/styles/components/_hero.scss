@@ -1,63 +1,80 @@
-// src/styles/components/_hero.scss
 @use '../abstracts' as *;
 
-.hero {
-  padding-top: var(--section-spacing);
-  padding-bottom: var(--section-spacing);
-  background-color: var(--color-bg-light);
+@layer components {
+  .hero {
+    position: relative;
+    min-height: 490px;
+    overflow: hidden;
+    background: #e8edf2;
 
-  &__container {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  &__title {
-    max-width: rem(760);
-    margin-bottom: rem(16);
-    font-family: var(--font-oswald);
-    font-size: rem(26);
-    font-weight: 300;
-    line-height: 1.25;
-    letter-spacing: 3px;
-    color: var(--color-text-dark);
-    text-transform: uppercase;
-
-    @include mq(md) {
-      font-size: rem(32);
-    }
-
-    @include mq(lg) {
-      font-size: rem(40);
-    }
-  }
-
-  &__text {
-    max-width: rem(620);
-    margin-bottom: rem(28);
-    font-size: rem(14);
-    line-height: rem(22);
-    color: var(--color-text);
-  }
-
-  &__buttons {
-    display: flex;
-    flex-direction: column;
-    gap: rem(12);
-    width: 100%;
-
-    .btn {
+    &__media,
+    &__picture,
+    &__image {
+      position: absolute;
+      inset: 0;
       width: 100%;
+      height: 100%;
     }
 
-    @include mq(md) {
-      flex-direction: row;
-      gap: rem(16);
-      width: auto;
+    &__image {
+      object-fit: cover;
+      object-position: 62% center;
+    }
 
-      .btn {
-        width: auto;
-      }
+    &__container {
+      position: relative;
+      display: flex;
+      min-height: 490px;
+      align-items: flex-end;
+      padding-bottom: 42px;
+    }
+
+    &__copy {
+      max-width: 420px;
+    }
+
+    &__eyebrow {
+      margin-bottom: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    &__title {
+      max-width: 360px;
+      margin: 0 0 22px;
+      font-size: clamp(35px, 5vw, 58px);
+      font-weight: 700;
+      letter-spacing: -0.055em;
+      line-height: 0.98;
+    }
+  }
+
+  @include mq(md) {
+    .hero {
+      min-height: 540px;
+    }
+
+    .hero__container {
+      min-height: 540px;
+      padding-bottom: 54px;
+    }
+  }
+
+  @include mq(lg) {
+    .hero {
+      min-height: min(680px, calc(100vh - 84px));
+    }
+
+    .hero__container {
+      min-height: min(680px, calc(100vh - 84px));
+      padding-bottom: 72px;
+    }
+
+    .hero__title {
+      max-width: 440px;
+      font-size: 64px;
     }
   }
 }

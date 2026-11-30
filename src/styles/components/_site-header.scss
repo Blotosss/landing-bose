@@ -1,0 +1,31 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .site-header {
+    position: relative;
+    z-index: 5;
+    background: #fff;
+
+    &__inner {
+      position: relative;
+      display: grid;
+      min-height: 68px;
+      grid-template-columns: 40px 1fr 80px;
+      align-items: center;
+    }
+  }
+
+  @include mq(md) {
+    .site-header__inner {
+      min-height: 78px;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 26px;
+    }
+  }
+
+  @include mq(lg) {
+    .site-header__inner {
+      min-height: 84px;
+    }
+  }
+}

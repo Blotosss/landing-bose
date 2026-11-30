@@ -1,0 +1,19 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .recommended {
+    padding-block: 64px;
+  }
+
+  @include mq(md) {
+    .recommended {
+      padding-block: 84px;
+    }
+  }
+
+  @include mq(lg) {
+    .recommended {
+      padding-block: 100px;
+    }
+  }
+}

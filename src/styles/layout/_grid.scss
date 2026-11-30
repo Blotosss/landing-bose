@@ -1,7 +1,9 @@
+@use '../abstracts' as *;
+
 @layer layout {
   .container {
-    width: calc(100% - 2 * var(--layout-margin));
-    max-width: var(--grid-desktop-reference-content-width);
+    width: calc(100% - 40px);
+    max-width: 1180px;
     margin-inline: auto;
   }
 
@@ -23,5 +25,11 @@
       transparent var(--grid-column-width),
       transparent calc(var(--grid-column-width) + var(--layout-gutter))
     );
+  }
+
+  @include mq(md) {
+    .container {
+      width: calc(100% - 80px);
+    }
   }
 }

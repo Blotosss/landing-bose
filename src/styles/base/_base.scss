@@ -9,11 +9,25 @@
     font-size: var(--type-body-font-size);
     font-weight: var(--type-body-font-weight);
     line-height: var(--type-body-line-height);
-    color: var(--color-text-primary);
-    background-color: var(--color-background);
+    color: var(--bose-ink);
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
   }
 
   body:has(.menu-toggle:checked) {
     overflow: hidden;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
   }
 }

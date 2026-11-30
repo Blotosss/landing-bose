@@ -2,9 +2,9 @@ header#top.site-header
   .container.site-header__inner
     input#menu-toggle.menu-toggle(type='checkbox', aria-label='Open navigation menu')
     label.menu-toggle__button(for='menu-toggle')
-      span
-      span
-      span
+      span.menu-toggle__line
+      span.menu-toggle__line
+      span.menu-toggle__line
 
     a.bose-logo(href='#top', aria-label='Bose home')
       svg.bose-logo__mark(viewBox='0 0 191 24', aria-hidden='true')
@@ -18,11 +18,11 @@ header#top.site-header
 
     .site-actions
       a.site-actions__link(href='#recommended', aria-label='Search Bose products')
-        svg(viewBox='0 0 24 24', aria-hidden='true')
+        svg.site-actions__icon(viewBox='0 0 24 24', aria-hidden='true')
           circle(cx='10.8', cy='10.8', r='6.5')
           path(d='m16 16 5 5')
       a.site-actions__link(href='#recommended', aria-label='Shopping bag')
-        svg(viewBox='0 0 24 24', aria-hidden='true')
+        svg.site-actions__icon(viewBox='0 0 24 24', aria-hidden='true')
           path(d='M5 8h14l1 13H4L5 8Z')
           path(d='M9 9V6a3 3 0 0 1 6 0v3')
 
