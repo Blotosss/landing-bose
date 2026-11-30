@@ -5,6 +5,7 @@ section#recommended.recommended(aria-labelledby='recommended-title')
     .section-heading.grid__item.grid__item--full
       p.section-heading__eyebrow Find your sound
       h2#recommended-title.section-heading__title Recommended
-    .product-grid.grid.grid__item.grid__item--full
+    ul.product-grid.grid.grid__item.grid__item--full
       each product in products
-        +product-card(product)
+        li.grid__item.grid__item--product
+          +product-card(product)

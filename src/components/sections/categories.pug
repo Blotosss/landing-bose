@@ -5,6 +5,7 @@ section#categories.categories(aria-labelledby='categories-title')
     .section-heading.section-heading--left.grid__item.grid__item--full
       p.section-heading__eyebrow Made for the way you listen
       h2#categories-title.section-heading__title Browse Bose products by category
-    .category-grid.grid.grid__item.grid__item--full
+    ul.category-grid.grid.grid__item.grid__item--full
       each category in categories
-        +category-card(category)
+        li.grid__item.grid__item--category
+          +category-card(category)
