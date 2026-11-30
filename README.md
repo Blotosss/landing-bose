@@ -23,6 +23,8 @@ npm run images
 
 `npm run dev` запускає локальний сервер розробки. `npm run build` збирає сайт у `dist/`, а `npm run preview` показує production-збірку локально. `npm run lint` перевіряє SCSS через Stylelint і форматування через Prettier. `npm run format` форматує файли. `npm run images` генерує адаптивні формати зображень.
 
+Під час встановлення Husky активує локальний pre-commit hook. Перед комітом `lint-staged` запускає Stylelint і Prettier для змінених SCSS, а також Prettier для Pug, JavaScript, JSON і Markdown.
+
 ## Структура сторінки та БЕМ-блоки
 
 Сторінка зібрана у `src/pages/index.pug`: вона підключає шапку, секції основного вмісту та підвал. Pug-компоненти зберігаються в `src/components/`, дані сторінки — у `src/data/bose.pug`.
@@ -52,13 +54,13 @@ npm run images
 @layer reset, base, layout, components, utilities;
 ```
 
-| Шар          | Призначення                                  | Файли                               |
-| ------------ | -------------------------------------------- | ----------------------------------- |
-| `reset`      | Нормалізація стилів браузера                 | `src/styles/reset/`                 |
-| `base`       | Базова типографіка та стилі документа        | `src/styles/base/`                  |
-| `layout`     | Контейнер і сітка сторінки                   | `src/styles/layout/`                |
-| `components` | Стилі секцій і компонентів Bose              | `src/styles/components/_store.scss` |
-| `utilities`  | Допоміжні класи, зокрема приховування тексту | `src/styles/utilities/`             |
+| Шар          | Призначення                                  | Файли                                                                                                           |
+| ------------ | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `reset`      | Нормалізація стилів браузера                 | `src/styles/reset/`                                                                                             |
+| `base`       | Базова типографіка та стилі документа        | `src/styles/base/`                                                                                              |
+| `layout`     | Контейнер і сітка сторінки                   | `src/styles/layout/`                                                                                            |
+| `components` | Окремі BEM-стилі блоків сторінки             | `src/styles/components/_index.scss` та модулі на кшталт `_site-header.scss`, `_hero.scss`, `_product-card.scss` |
+| `utilities`  | Допоміжні класи, зокрема приховування тексту | `src/styles/utilities/`                                                                                         |
 
 Значення кольорів, типографіки, відступів, брейкпоінтів і колонок зібрані у SCSS-токенах в `src/styles/abstracts/`.
 
@@ -71,6 +73,8 @@ npm run images
 | 320 px, мобільний |                 2 |                 20 px |      20 px |
 | 744 px, планшет   |                 6 |                 24 px |      72 px |
 | 1260 px, десктоп  |                12 |                 24 px |     120 px |
+
+У Pug-шаблонах сітку задає `.grid`, а елементи займають колонки через `.grid__item` і модифікатори: товари та категорії — 2/2/4 колонки, переваги — 2/3/3, основний блок контактів — 2/4/8, деталі контактів — 2/2/4 на ширинах 320/744/1260 px відповідно. Для заголовків секцій використовується `.grid__item--full`.
 
 ## Скріншоти та перевірки
 
@@ -90,7 +94,7 @@ npm run images
 
 ### PageSpeed Insights
 
-[Відкрити звіт PageSpeed Insights для мобільної версії](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fblotosss.github.io%2Flanding-bose%2F&form_factor=mobile). На знімку від 30 листопада 2026 року оцінки Lighthouse такі: продуктивність — **95**, доступність — **95**, найкращі практики — **100**, SEO — **100**. Оцінки можуть змінюватися між запусками.
+[Відкрити звіт PageSpeed Insights для мобільної версії](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fblotosss.github.io%2Flanding-bose%2F&form_factor=mobile). На знімку від 30 листопада 2026 року оцінки Lighthouse такі: продуктивність — **95**, доступність — **95**, найкращі практики — **100**, SEO — **100**. У перевірці Desktop отримано **100/95/100/100** відповідно. Оцінки можуть змінюватися між запусками.
 
 ![Скріншот PageSpeed Insights із мобільними оцінками](docs/images/pagespeed.png)
 
