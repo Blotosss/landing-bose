@@ -2,15 +2,12 @@
 
 @layer components {
   .product-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 14px;
+    row-gap: 14px;
   }
 
   @include mq(md) {
     .product-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
+      row-gap: 18px;
     }
   }
 }

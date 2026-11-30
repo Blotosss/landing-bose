@@ -6,8 +6,7 @@
     background: var(--bose-paper);
 
     &__inner {
-      display: grid;
-      gap: 36px;
+      row-gap: 36px;
     }
 
     &__copy {
@@ -52,9 +51,8 @@
     }
 
     .contact__inner {
-      grid-template-columns: 1.25fr 0.75fr;
       align-items: center;
-      gap: 70px;
+      row-gap: 0;
     }
 
     .contact__details {

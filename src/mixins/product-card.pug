@@ -1,7 +1,7 @@
 include picture.pug
 
 mixin product-card(product)
-  article.product-card
+  article.product-card.grid__item.grid__item--product
     a.product-card__link(href='#contacts', aria-label=`Ask about ${product.title}`)
       +picture(
         product.image,

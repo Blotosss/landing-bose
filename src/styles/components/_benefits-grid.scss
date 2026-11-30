@@ -2,24 +2,10 @@
 
 @layer components {
   .benefits-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1px;
+    gap: 1px var(--layout-gutter);
     margin: 0;
     padding: 0;
     background: var(--bose-line);
     list-style: none;
-  }
-
-  @include mq(md) {
-    .benefits-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @include mq(lg) {
-    .benefits-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
   }
 }

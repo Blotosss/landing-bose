@@ -1,10 +1,10 @@
 include ../../mixins/category-card.pug
 
 section#categories.categories(aria-labelledby='categories-title')
-  .container
-    .section-heading.section-heading--left
+  .container.grid
+    .section-heading.section-heading--left.grid__item.grid__item--full
       p.section-heading__eyebrow Made for the way you listen
       h2#categories-title.section-heading__title Browse Bose products by category
-    .category-grid
+    .category-grid.grid.grid__item.grid__item--full
       each category in categories
         +category-card(category)
