@@ -1,1 +1,2 @@
+# Run the configured lint-staged checks before each commit.
 npx lint-staged
