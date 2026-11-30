@@ -3,13 +3,13 @@
 @layer components {
   .category-card {
     min-width: 0;
-    background: #fff;
+    background: var(--color-background);
 
     &__media {
       display: grid;
       height: 190px;
       grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-      gap: 3px;
+      gap: var(--space-3);
       overflow: hidden;
     }
 
@@ -30,17 +30,25 @@
     }
 
     &__title {
-      margin: 18px 18px 8px;
-      font-size: 17px;
+      margin: var(--space-18) var(--space-18) var(--space-8);
+      font-size: var(--type-medium-title-font-size);
       letter-spacing: -0.02em;
     }
 
     &__link {
       display: inline-block;
-      margin: 0 18px 20px;
-      font-size: 12px;
+      margin: 0 var(--space-18) var(--space-20);
+      font-size: var(--type-caption-font-size);
       font-weight: 700;
       text-underline-offset: 4px;
+      transition: color var(--duration-fast) ease;
+
+      &:hover,
+      &:active {
+        color: var(--color-text-secondary);
+      }
+
+      @include focus-ring(var(--color-border-focus), 2px, 3px);
     }
   }
 

@@ -2,12 +2,12 @@
 
 @layer components {
   .product-grid {
-    row-gap: 14px;
+    row-gap: var(--space-14);
   }
 
   @include mq(md) {
     .product-grid {
-      row-gap: 18px;
+      row-gap: var(--space-18);
     }
   }
 }

@@ -46,12 +46,16 @@
    Використовується лише в :focus-visible, щоб не відображати контур при клацанні миші.
 ------------------------------------------------- */
 @mixin focus-ring($color: var(--color-teal), $width: 2px, $offset: 0) {
-  @media (forced-colors: active) {
-    outline: $width solid CanvasText;
-  }
-
   &:focus-visible {
     outline: $width solid $color;
     outline-offset: $offset;
+
+    @media (forced-colors: active) {
+      outline-color: CanvasText;
+    }
   }
+}
+
+@mixin block-space($side, $size) {
+  margin-block-#{$side}: $size;
 }

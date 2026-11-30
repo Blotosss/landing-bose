@@ -2,7 +2,7 @@
 
 @layer components {
   .benefits-grid {
-    gap: 1px var(--layout-gutter);
+    gap: var(--space-1) var(--layout-gutter);
     margin: 0;
     padding: 0;
     background: var(--bose-line);

@@ -70,11 +70,14 @@
     --heading-size: var(--type-heading-mobile-font-size);
     --hero-size: var(--type-hero-mobile-font-size);
     --category-size: var(--type-body-bold-font-size);
-    --bose-black: #080808;
-    --bose-ink: #171717;
-    --bose-muted: #6b6b6b;
-    --bose-line: #dedede;
-    --bose-paper: #f4f4f4;
+    --bose-black: var(--color-action-default);
+    --bose-ink: var(--color-text-primary);
+    --bose-muted: var(--color-text-secondary);
+    --bose-line: var(--color-border-default);
+    --bose-paper: var(--color-surface-paper);
+    --interaction-pressed-scale: 0.98;
+    --duration-fast: 160ms;
+    --duration-card: 220ms;
 
     @include mq(tablet) {
       --layout-columns: var(--grid-tablet-columns);

@@ -2,18 +2,18 @@
 
 @layer components {
   .recommended {
-    padding-block: 64px;
+    padding-block: var(--space-64);
   }
 
   @include mq(md) {
     .recommended {
-      padding-block: 84px;
+      padding-block: var(--space-84);
     }
   }
 
   @include mq(lg) {
     .recommended {
-      padding-block: 100px;
+      padding-block: var(--space-100);
     }
   }
 }

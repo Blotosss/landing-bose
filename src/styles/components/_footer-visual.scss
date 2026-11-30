@@ -5,7 +5,7 @@
     position: relative;
     height: 240px;
     overflow: hidden;
-    background: #d9d9d9;
+    background: var(--color-surface-footer);
 
     &__image,
     &__picture {
@@ -25,15 +25,15 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      color: white;
+      padding: var(--space-20);
+      color: var(--color-text-inverse);
       text-align: center;
-      background: rgb(0 0 0 / 14%);
+      background: var(--color-footer-overlay);
     }
 
     &__eyebrow {
-      margin: 0 0 8px;
-      font-size: 11px;
+      margin: 0 0 var(--space-8);
+      font-size: var(--type-small-label-font-size);
       font-weight: 700;
       letter-spacing: 0.18em;
       text-transform: uppercase;
@@ -41,7 +41,11 @@
 
     &__line {
       margin: 0;
-      font-size: clamp(24px, 4vw, 40px);
+      font-size: clamp(
+        var(--type-footer-display-min-font-size),
+        4vw,
+        var(--type-footer-display-font-size)
+      );
       font-weight: 700;
       letter-spacing: -0.04em;
     }

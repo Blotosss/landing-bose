@@ -7,28 +7,42 @@
     right: 0;
     left: 0;
     display: none;
-    padding: 25px 24px 28px;
-    background: #fff;
+    padding: var(--space-25) var(--space-24) var(--space-28);
+    background: var(--color-background);
     box-shadow: 0 16px 28px rgb(0 0 0 / 10%);
 
     &__list {
       display: grid;
-      gap: 18px;
-      margin: 0 0 24px;
+      gap: var(--space-18);
+      margin: 0 0 var(--space-24);
       padding: 0;
       list-style: none;
     }
 
     &__link {
-      font-size: 18px;
+      font-size: var(--type-menu-title-font-size);
       font-weight: 600;
       text-decoration: none;
+      transition: color var(--duration-fast) ease;
+
+      &:hover,
+      &:active {
+        color: var(--color-text-secondary);
+      }
+
+      @include focus-ring(var(--color-border-focus), 2px, 3px);
     }
 
     &__support {
-      font-size: 14px;
+      font-size: var(--type-contact-label-font-size);
       text-decoration-thickness: 1px;
       text-underline-offset: 4px;
+
+      &:active {
+        color: var(--color-text-secondary);
+      }
+
+      @include focus-ring(var(--color-border-focus), 2px, 3px);
     }
   }
 

@@ -5,7 +5,7 @@
     position: relative;
     min-height: 490px;
     overflow: hidden;
-    background: #e8edf2;
+    background: var(--color-surface-hero);
 
     &__media,
     &__picture,
@@ -26,7 +26,7 @@
       display: grid;
       min-height: 490px;
       align-items: flex-end;
-      padding-bottom: 42px;
+      padding-bottom: var(--space-42);
     }
 
     &__copy {
@@ -34,8 +34,8 @@
     }
 
     &__eyebrow {
-      margin-bottom: 12px;
-      font-size: 11px;
+      margin-bottom: var(--space-12);
+      font-size: var(--type-small-label-font-size);
       font-weight: 700;
       letter-spacing: 0.13em;
       text-transform: uppercase;
@@ -43,8 +43,12 @@
 
     &__title {
       max-width: 360px;
-      margin: 0 0 22px;
-      font-size: clamp(35px, 5vw, 58px);
+      margin: 0 0 var(--space-22);
+      font-size: clamp(
+        var(--type-hero-fluid-min-font-size),
+        5vw,
+        var(--type-hero-fluid-max-font-size)
+      );
       font-weight: 700;
       letter-spacing: -0.055em;
       line-height: 0.98;
@@ -58,7 +62,7 @@
 
     .hero__container {
       min-height: 540px;
-      padding-bottom: 54px;
+      padding-bottom: var(--space-54);
     }
   }
 
@@ -69,12 +73,12 @@
 
     .hero__container {
       min-height: min(680px, calc(100vh - 84px));
-      padding-bottom: 72px;
+      padding-bottom: var(--space-72);
     }
 
     .hero__title {
       max-width: 440px;
-      font-size: 64px;
+      font-size: var(--type-hero-display-large-font-size);
     }
   }
 }

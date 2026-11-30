@@ -6,29 +6,36 @@
     min-height: 48px;
     align-items: center;
     justify-content: center;
-    padding: 0 25px;
+    padding: 0 var(--space-25);
     border: 1px solid var(--bose-black);
-    border-radius: 999px;
-    font-size: 13px;
+    border-radius: var(--radius-pill);
+    font-size: var(--type-small-ui-font-size);
     font-weight: 700;
     text-decoration: none;
     transition:
-      background-color 160ms ease,
-      color 160ms ease;
+      background-color var(--duration-fast) ease,
+      color var(--duration-fast) ease;
+
+    @include focus-ring(var(--color-border-focus), 2px, 3px);
 
     &:hover {
-      color: white;
+      color: var(--color-text-inverse);
       background: var(--bose-black);
     }
 
     &--dark {
-      color: white;
+      color: var(--color-text-inverse);
       background: var(--bose-black);
     }
 
     &--dark:hover {
       color: var(--bose-black);
       background: transparent;
+    }
+
+    &:active {
+      background-color: var(--color-action-pressed);
+      transform: scale(var(--interaction-pressed-scale));
     }
   }
 }

@@ -2,22 +2,22 @@
 
 @layer components {
   .benefits {
-    padding-block: 64px;
+    padding-block: var(--space-64);
 
     &__intro {
-      margin-bottom: 30px;
+      margin-bottom: var(--space-30);
     }
   }
 
   @include mq(md) {
     .benefits {
-      padding-block: 84px;
+      padding-block: var(--space-84);
     }
   }
 
   @include mq(lg) {
     .benefits {
-      padding-block: 100px;
+      padding-block: var(--space-100);
     }
   }
 }

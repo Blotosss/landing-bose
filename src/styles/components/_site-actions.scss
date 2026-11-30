@@ -4,13 +4,20 @@
   .site-actions {
     display: flex;
     justify-content: flex-end;
-    gap: 13px;
+    gap: var(--space-13);
 
     &__link {
       display: grid;
       width: 28px;
       height: 32px;
       place-items: center;
+      transition: transform var(--duration-fast) ease;
+
+      &:active {
+        transform: scale(var(--interaction-pressed-scale));
+      }
+
+      @include focus-ring(var(--color-border-focus), 2px, 3px);
     }
 
     &__icon {

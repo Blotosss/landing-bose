@@ -2,7 +2,10 @@
 
 @layer components {
   .section-heading {
-    margin: 0 auto 30px;
+    margin: 0 auto;
+
+    @include block-space(end, var(--space-30));
+
     text-align: center;
 
     &--left {
@@ -10,9 +13,9 @@
     }
 
     &__eyebrow {
-      margin: 0 0 10px;
+      margin: 0 0 var(--space-10);
       color: var(--bose-muted);
-      font-size: 11px;
+      font-size: var(--type-small-label-font-size);
       font-weight: 700;
       letter-spacing: 0.13em;
       text-transform: uppercase;
@@ -21,7 +24,11 @@
     &__title {
       max-width: 680px;
       margin: 0;
-      font-size: clamp(27px, 3vw, 38px);
+      font-size: clamp(
+        var(--type-section-heading-min-font-size),
+        3vw,
+        var(--type-section-heading-max-font-size)
+      );
       font-weight: 700;
       letter-spacing: -0.045em;
       line-height: 1.08;

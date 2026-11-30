@@ -2,12 +2,12 @@
 
 @layer components {
   .category-grid {
-    row-gap: 30px;
+    row-gap: var(--space-30);
   }
 
   @include mq(md) {
     .category-grid {
-      row-gap: 16px;
+      row-gap: var(--space-16);
     }
   }
 }
