@@ -74,17 +74,25 @@ npm run images
 
 ## Скріншоти та перевірки
 
+### Pixel Perfect та адаптивні контрольні ширини
+
+Скріншоти сторінки для мобільного, планшетного та десктопного макетів:
+
+| Мобільний — 320 px                                  | Планшет — 744 px                                    | Десктоп — 1260 px                                     |
+| --------------------------------------------------- | --------------------------------------------------- | ----------------------------------------------------- |
+| ![Сторінка на ширині 320 px](docs/images/320px.png) | ![Сторінка на ширині 744 px](docs/images/744px.png) | ![Сторінка на ширині 1260 px](docs/images/1260px.png) |
+
 ### W3C Validator
 
 [Перевірити опубліковану сторінку у W3C Nu Html Checker](https://validator.w3.org/nu/?doc=https%3A%2F%2Fblotosss.github.io%2Flanding-bose%2F%3Fcheck%3Dbab00ef&out=html). Після публікації виправлення валідатор показав **0 помилок і попереджень**.
 
+![Скріншот W3C Nu Html Checker: немає помилок і попереджень](docs/images/w3c-validator.png)
+
 ### PageSpeed Insights
 
-[Відкрити звіт PageSpeed Insights для мобільної версії](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fblotosss.github.io%2Flanding-bose%2F&form_factor=mobile). Під час перевірки 30 листопада 2026 року результат Lighthouse був: продуктивність — **96**, доступність — **95**, найкращі практики — **100**, SEO — **100**. Оцінки можуть змінюватися між запусками.
+[Відкрити звіт PageSpeed Insights для мобільної версії](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fblotosss.github.io%2Flanding-bose%2F&form_factor=mobile). На знімку від 30 листопада 2026 року оцінки Lighthouse такі: продуктивність — **95**, доступність — **95**, найкращі практики — **100**, SEO — **100**. Оцінки можуть змінюватися між запусками.
 
-### Pixel Perfect
-
-Контрольні ширини макета для візуального порівняння: 320 px, 744 px і 1260 px. Скріншоти потрібно додати у `docs/images/` після знімання актуальної сторінки та Figma на цих розмірах.
+![Скріншот PageSpeed Insights із мобільними оцінками](docs/images/pagespeed.png)
 
 ## Публікація
 
