@@ -2,10 +2,14 @@ include ../mixins/picture.pug
 
 footer.site-footer
   .footer-visual
-    +picture('footer-bg', 'Woman enjoying music through Bose wireless earbuds', 1260, 460, '100vw', {
-      widths: [640, 1260, 2520],
-      class: 'footer-visual__image',
-    })
+    +picture(
+      'footer-bg',
+      'Woman enjoying music through Bose wireless earbuds',
+      1260,
+      460,
+      '100vw',
+      { widths: [640, 1260, 2520], class: 'footer-visual__image' },
+    )
     .footer-visual__overlay
       p.footer-visual__eyebrow Bose
       p.footer-visual__line Sound that moves with you.

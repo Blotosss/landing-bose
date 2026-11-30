@@ -5,9 +5,13 @@ mixin category-card(category)
     .category-card__media
       each media in category.items
         div(class=`category-card__image category-card__image--${media.modifier}`)
-          +picture(media.image, media.alt, media.modifier === 'wide' ? 680 : 400, 320, media.sizes, {
-            widths: media.widths,
-            class: 'category-card__img',
-          })
+          +picture(
+            media.image,
+            media.alt,
+            media.modifier === 'wide' ? 680 : 400,
+            320,
+            media.sizes,
+            { widths: media.widths, class: 'category-card__img' },
+          )
     h3.category-card__title= category.title
     a.category-card__link(href='#recommended') Shop now

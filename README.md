@@ -1,37 +1,99 @@
-# landing-bose
+# Bose — лабораторна робота №10
 
-A Vite‑based landing page recreation for the Bose product line, built as part of the **Web Technologies Lab 10** assignment.
+Адаптивна промосторінка Bose, створена за макетом у Figma. Проєкт використовує Vite, шаблони Pug і SCSS.
 
-## Project overview
+## Посилання
 
-- Scaffolded with **Vite 5** and **vituum** (Pug + SCSS support).
-- SCSS follows the **@layer cascade architecture** with design‑token abstracts, utilities and a responsive 2/6/12 CSS grid.
-- Images are generated as responsive AVIF/WebP/JPEG assets via the `scripts/generate-images.js` script.
-- Pug components are organized under `src/components` (header, sections, footer, etc.).
-- A minimal placeholder `subscribe` section is included because the original layout does not contain a dedicated subscription form.
+- [Макет у Figma](https://www.figma.com/design/xIVUXiPZ3hdpEFiIC0qbTL/BOSE-New-Version?node-id=6703-88&p=f&t=zRpDRvg9t2P45yPX-0)
+- [Опублікований сайт на GitHub Pages](https://blotosss.github.io/landing-bose/)
 
-## How to run locally
+## Встановлення та команди
+
+Потрібен Node.js і npm. У корені проєкту виконай:
 
 ```bash
-# install dependencies (already present in node_modules)
 npm install
-
-# start development server
 npm run dev
-
-# build for production
 npm run build
+npm run preview
+npm run lint
+npm run format
+npm run images
 ```
 
-## Deploy to GitHub Pages
+`npm run dev` запускає локальний сервер розробки. `npm run build` збирає сайт у `dist/`, а `npm run preview` показує production-збірку локально. `npm run lint` перевіряє SCSS через Stylelint і форматування через Prettier. `npm run format` форматує файли. `npm run images` генерує адаптивні формати зображень.
 
-The repository contains a CI workflow that builds the site and publishes the `dist/` folder to the `gh-pages` branch, which GitHub Pages serves from the `/landing-bose/` base path.
+## Структура сторінки та БЕМ-блоки
 
-1. Push the repository to GitHub.
-2. Enable **GitHub Pages** in the repository settings (source: `gh-pages` branch, folder `/`).
-3. The workflow will run automatically on every push to `main`.
+Сторінка зібрана у `src/pages/index.pug`: вона підключає шапку, секції основного вмісту та підвал. Pug-компоненти зберігаються в `src/components/`, дані сторінки — у `src/data/bose.pug`.
 
-## Notes
+| БЕМ-блок                       | Призначення                                |
+| ------------------------------ | ------------------------------------------ |
+| `site-header`                  | Шапка сторінки та навігація                |
+| `site-nav`                     | Навігаційні посилання                      |
+| `site-actions`                 | Дії в шапці: пошук і кошик                 |
+| `hero`                         | Головний банер із заголовком і зображенням |
+| `recommended`                  | Рекомендовані товари                       |
+| `product-card`                 | Картка товару з фото, описом і ціною       |
+| `categories`                   | Секція категорій товарів                   |
+| `category-card`                | Картка категорії                           |
+| `benefits`                     | Переваги та сервісна інформація            |
+| `benefit-card`                 | Окрема перевага                            |
+| `contact`                      | Контактна секція                           |
+| `footer-visual`, `site-footer` | Ілюстративний банер і підвал               |
 
-- The `subscribe` component is a placeholder (see `src/components/sections/subscribe.pug`). It can be replaced by a real newsletter form if needed.
-- All commits are kept small and focused to satisfy the instructor’s requirement for many granular commits.
+Елементи позначені подвійним підкресленням, наприклад `product-card__title`, а модифікатори — подвійним дефісом, наприклад `button--dark`.
+
+## Архітектура стилів
+
+Точка входу SCSS — `src/styles/main.scss`. Порядок шарів оголошено у reset-файлі; він визначає пріоритет стилів у каскаді:
+
+```scss
+@layer reset, base, layout, components, utilities;
+```
+
+| Шар          | Призначення                                  | Файли                               |
+| ------------ | -------------------------------------------- | ----------------------------------- |
+| `reset`      | Нормалізація стилів браузера                 | `src/styles/reset/`                 |
+| `base`       | Базова типографіка та стилі документа        | `src/styles/base/`                  |
+| `layout`     | Контейнер і сітка сторінки                   | `src/styles/layout/`                |
+| `components` | Стилі секцій і компонентів Bose              | `src/styles/components/_store.scss` |
+| `utilities`  | Допоміжні класи, зокрема приховування тексту | `src/styles/utilities/`             |
+
+Значення кольорів, типографіки, відступів, брейкпоінтів і колонок зібрані у SCSS-токенах в `src/styles/abstracts/`.
+
+## Адаптивна сітка
+
+Сітка змінюється відповідно до контрольних ширин макета: 2 колонки на мобільному, 6 на планшеті та 12 на широкому екрані. Брейкпоінти задані в `src/styles/abstracts/_variables.scss`.
+
+| Контрольна ширина | Кількість колонок | Відступ між колонками | Бічне поле |
+| ----------------- | ----------------: | --------------------: | ---------: |
+| 320 px, мобільний |                 2 |                 20 px |      20 px |
+| 744 px, планшет   |                 6 |                 24 px |      72 px |
+| 1260 px, десктоп  |                12 |                 24 px |     120 px |
+
+## Скріншоти та перевірки
+
+### Адаптивність і Pixel Perfect
+
+Приклади сторінки на контрольних ширинах макета:
+
+| Мобільний — 320 px                                  | Планшет — 744 px                                    | Десктоп — 1260 px                                     |
+| --------------------------------------------------- | --------------------------------------------------- | ----------------------------------------------------- |
+| ![Сторінка на ширині 320 px](docs/images/320px.png) | ![Сторінка на ширині 744 px](docs/images/744px.png) | ![Сторінка на ширині 1260 px](docs/images/1260px.png) |
+
+### W3C Validator
+
+Результат перевірки HTML валідатором W3C:
+
+![Результат W3C Validator](docs/images/w3c-validator.png)
+
+### PageSpeed Insights
+
+Звіт PageSpeed Insights для опублікованої сторінки:
+
+![Результат PageSpeed Insights](docs/images/pagespeed.png)
+
+## Публікація
+
+GitHub Actions збирає проєкт після push у `main` і публікує вміст `dist/` у корінь гілки `gh-pages`. Для GitHub Pages базовий шлях задано у `vite.config.js` як `/landing-bose/`.
