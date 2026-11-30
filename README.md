@@ -74,25 +74,17 @@ npm run images
 
 ## Скріншоти та перевірки
 
-### Адаптивність і Pixel Perfect
-
-Приклади сторінки на контрольних ширинах макета:
-
-| Мобільний — 320 px                                  | Планшет — 744 px                                    | Десктоп — 1260 px                                     |
-| --------------------------------------------------- | --------------------------------------------------- | ----------------------------------------------------- |
-| ![Сторінка на ширині 320 px](docs/images/320px.png) | ![Сторінка на ширині 744 px](docs/images/744px.png) | ![Сторінка на ширині 1260 px](docs/images/1260px.png) |
-
 ### W3C Validator
 
-Результат перевірки HTML валідатором W3C:
-
-![Результат W3C Validator](docs/images/w3c-validator.png)
+[Перевірити опубліковану сторінку у W3C Nu Html Checker](https://validator.w3.org/nu/?doc=https%3A%2F%2Fblotosss.github.io%2Flanding-bose%2F%3Fcheck%3Dbab00ef&out=html). Після публікації виправлення валідатор показав **0 помилок і попереджень**.
 
 ### PageSpeed Insights
 
-Звіт PageSpeed Insights для опублікованої сторінки:
+[Відкрити звіт PageSpeed Insights для мобільної версії](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fblotosss.github.io%2Flanding-bose%2F&form_factor=mobile). Під час перевірки 30 листопада 2026 року результат Lighthouse був: продуктивність — **96**, доступність — **95**, найкращі практики — **100**, SEO — **100**. Оцінки можуть змінюватися між запусками.
 
-![Результат PageSpeed Insights](docs/images/pagespeed.png)
+### Pixel Perfect
+
+Контрольні ширини макета для візуального порівняння: 320 px, 744 px і 1260 px. Скріншоти потрібно додати у `docs/images/` після знімання актуальної сторінки та Figma на цих розмірах.
 
 ## Публікація
 
