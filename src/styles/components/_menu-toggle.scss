@@ -11,8 +11,9 @@
 
     &__button {
       display: flex;
-      width: 36px;
-      height: 36px;
+      z-index: 21;
+      width: 40px;
+      height: 40px;
       flex-direction: column;
       justify-content: center;
       gap: var(--space-5);
@@ -23,17 +24,35 @@
       width: 21px;
       height: 2px;
       background: var(--bose-black);
+      transition:
+        transform var(--duration-fast) ease,
+        opacity var(--duration-fast) ease,
+        background-color var(--duration-fast) ease;
+    }
+
+    &__button:hover .menu-toggle__line {
+      background: var(--color-text-secondary);
+    }
+
+    &:checked + .menu-toggle__button .menu-toggle__line--top {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    &:checked + .menu-toggle__button .menu-toggle__line--middle {
+      opacity: 0;
+    }
+
+    &:checked + .menu-toggle__button .menu-toggle__line--bottom {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    &:checked + .menu-toggle__button:hover .menu-toggle__line {
+      background: var(--bose-black);
     }
 
     &:focus-visible + .menu-toggle__button {
       outline: 2px solid var(--bose-black);
       outline-offset: 3px;
-    }
-  }
-
-  @include mq(md) {
-    .menu-toggle__button {
-      display: none;
     }
   }
 }

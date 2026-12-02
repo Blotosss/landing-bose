@@ -1,10 +1,14 @@
 header#top.site-header
   .container.site-header__inner
-    input#menu-toggle.menu-toggle(type='checkbox', aria-label='Open navigation menu')
-    label.menu-toggle__button(for='menu-toggle')
-      span.menu-toggle__line
-      span.menu-toggle__line
-      span.menu-toggle__line
+    input#menu-toggle.menu-toggle(
+      type='checkbox',
+      aria-label='Toggle navigation menu',
+      aria-controls='mobile-menu'
+    )
+    label.menu-toggle__button(for='menu-toggle', aria-hidden='true')
+      span.menu-toggle__line.menu-toggle__line--top
+      span.menu-toggle__line.menu-toggle__line--middle
+      span.menu-toggle__line.menu-toggle__line--bottom
 
     a.bose-logo(href='#top', aria-label='Bose home')
       svg.bose-logo__mark(viewBox='0 0 191 24', aria-hidden='true')
@@ -26,9 +30,20 @@ header#top.site-header
           path(d='M5 8h14l1 13H4L5 8Z')
           path(d='M9 9V6a3 3 0 0 1 6 0v3')
 
-    nav#mobile-menu.mobile-menu(aria-label='Mobile navigation')
-      ul.mobile-menu__list
-        each item in navItems
-          li
-            a.mobile-menu__link(href=item.href)= item.label
-      a.mobile-menu__support(href='https://www.bose.com/support', target='_blank', rel='noopener') Visit Bose Support
+    nav#mobile-menu.mobile-menu(aria-label='Product and support navigation')
+      .mobile-menu__inner
+        label.mobile-menu__close(for='menu-toggle', aria-label='Close navigation menu')
+          span.mobile-menu__close-line
+          span.mobile-menu__close-line
+        ul.mobile-menu__list
+          each item in navItems
+            li
+              a.mobile-menu__link(href=item.href)= item.label
+        .mobile-menu__contact
+          p.mobile-menu__label Call to order
+          a.mobile-menu__phone(href='tel:+12345555555') +1 234 5555-55-55
+          a.mobile-menu__support(
+            href='https://www.bose.com/support',
+            target='_blank',
+            rel='noopener'
+          ) Visit Bose Support

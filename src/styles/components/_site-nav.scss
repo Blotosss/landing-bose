@@ -27,7 +27,7 @@
     }
   }
 
-  @include mq(md) {
+  @include mq(lg) {
     .site-nav {
       display: block;
     }

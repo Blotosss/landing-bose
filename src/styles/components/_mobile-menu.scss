@@ -2,24 +2,67 @@
 
 @layer components {
   .mobile-menu {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    left: 0;
+    position: fixed;
+    z-index: 20;
+    inset: 0;
     display: none;
-    padding: var(--space-25) var(--space-24) var(--space-28);
+    overflow-y: auto;
+    color: var(--color-text-primary);
     background: var(--color-background);
-    box-shadow: 0 16px 28px rgb(0 0 0 / 10%);
+
+    &__inner {
+      display: flex;
+      width: calc(100% - 2 * var(--layout-margin));
+      max-width: var(--grid-desktop-reference-content-width);
+      min-height: 100vh;
+      min-height: 100svh;
+      flex-direction: column;
+      margin-inline: auto;
+      padding-block: var(--space-16) var(--space-32);
+    }
+
+    &__close {
+      position: relative;
+      display: block;
+      width: 40px;
+      height: 40px;
+      flex: 0 0 auto;
+      align-self: flex-end;
+      margin-bottom: var(--space-32);
+      cursor: pointer;
+
+      @include focus-ring(var(--color-border-focus), 2px, 3px);
+    }
+
+    &__close-line {
+      position: absolute;
+      top: 19px;
+      left: 8px;
+      width: 24px;
+      height: 2px;
+      background: currentcolor;
+      transition: background-color var(--duration-fast) ease;
+      transform: rotate(45deg);
+
+      &:last-child {
+        transform: rotate(-45deg);
+      }
+    }
+
+    &__close:hover &__close-line {
+      background: var(--color-text-secondary);
+    }
 
     &__list {
       display: grid;
       gap: var(--space-18);
-      margin: 0 0 var(--space-24);
+      margin: 0;
       padding: 0;
       list-style: none;
     }
 
     &__link {
+      display: inline-block;
       font-size: var(--type-menu-title-font-size);
       font-weight: 600;
       text-decoration: none;
@@ -33,16 +76,49 @@
       @include focus-ring(var(--color-border-focus), 2px, 3px);
     }
 
-    &__support {
-      font-size: var(--type-contact-label-font-size);
-      text-decoration-thickness: 1px;
-      text-underline-offset: 4px;
+    &__contact {
+      display: grid;
+      gap: var(--space-10);
+      margin-top: auto;
+      padding-top: var(--space-32);
+    }
 
+    &__label {
+      margin: 0;
+      color: var(--color-text-secondary);
+      font-size: var(--type-small-label-font-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    &__phone {
+      width: fit-content;
+      text-underline-offset: 4px;
+      transition: color var(--duration-fast) ease;
+      font-size: var(--type-medium-title-font-size);
+      font-weight: 600;
+      text-decoration: none;
+
+      @include focus-ring(var(--color-border-focus), 2px, 3px);
+    }
+
+    &__support {
+      width: fit-content;
+      margin-top: var(--space-8);
+      font-size: var(--type-contact-label-font-size);
+      text-underline-offset: 4px;
+      transition: color var(--duration-fast) ease;
+
+      @include focus-ring(var(--color-border-focus), 2px, 3px);
+    }
+
+    &__phone,
+    &__support {
+      &:hover,
       &:active {
         color: var(--color-text-secondary);
       }
-
-      @include focus-ring(var(--color-border-focus), 2px, 3px);
     }
   }
 
@@ -51,8 +127,40 @@
   }
 
   @include mq(md) {
-    .mobile-menu {
-      display: none;
+    .mobile-menu__inner {
+      padding-block: var(--space-24) var(--space-48);
+    }
+
+    .mobile-menu__close {
+      margin-bottom: var(--space-48);
+    }
+
+    .mobile-menu__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-24) var(--space-32);
+    }
+
+    .mobile-menu__link {
+      font-size: var(--type-category-font-size);
+    }
+
+    .mobile-menu__contact {
+      grid-template-columns: max-content auto;
+      align-items: center;
+      column-gap: var(--space-24);
+      margin-top: var(--space-64);
+      border-top: 1px solid var(--color-border-default);
+    }
+
+    .mobile-menu__support {
+      grid-column: 2;
+      margin-top: 0;
+    }
+  }
+
+  @include mq(lg) {
+    .mobile-menu__list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 }

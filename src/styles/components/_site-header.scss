@@ -3,7 +3,7 @@
 @layer components {
   .site-header {
     position: relative;
-    z-index: 5;
+    z-index: 20;
     background: var(--color-background);
 
     &__inner {
@@ -26,6 +26,8 @@
   @include mq(lg) {
     .site-header__inner {
       min-height: 84px;
+      grid-template-columns: 40px auto minmax(0, 1fr) auto;
+      gap: var(--space-26);
     }
   }
 }
