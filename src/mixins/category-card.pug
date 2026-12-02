@@ -2,7 +2,7 @@ include picture.pug
 
 mixin category-card(category)
   article.category-card(id=category.id)
-    .category-card__media
+    .category-card__media(class=`category-card__media--${category.id}`)
       each media in category.items
         div(class=`category-card__image category-card__image--${media.modifier}`)
           +picture(

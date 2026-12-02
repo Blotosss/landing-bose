@@ -23,9 +23,12 @@
   }
 
   @include mq(md) {
-    .grid__item--product,
-    .grid__item--category {
+    .grid__item--product {
       grid-column: span 2;
+    }
+
+    .grid__item--category {
+      grid-column: 1 / -1;
     }
 
     .grid__item--benefit {
@@ -41,6 +44,14 @@
     }
 
     .grid__item--hero-copy {
+      grid-column: span 4;
+    }
+
+    .grid__item--benefit-intro {
+      grid-column: span 2;
+    }
+
+    .grid__item--benefit-content {
       grid-column: span 4;
     }
   }
@@ -64,7 +75,15 @@
     }
 
     .grid__item--hero-copy {
-      grid-column: span 5;
+      grid-column: span 6;
+    }
+
+    .grid__item--benefit-intro {
+      grid-column: span 4;
+    }
+
+    .grid__item--benefit-content {
+      grid-column: span 6;
     }
   }
 

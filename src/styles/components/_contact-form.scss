@@ -3,8 +3,8 @@
 @layer components {
   .contact-form {
     display: grid;
-    gap: var(--space-16);
-    margin-top: var(--space-24);
+    gap: var(--space-14);
+    margin-top: 0;
 
     &__field {
       display: grid;
@@ -59,13 +59,55 @@
     &__control--textarea {
       min-height: 144px;
       border-radius: var(--radius-textarea);
-      resize: vertical;
+      resize: none;
     }
 
     &__submit {
-      width: fit-content;
-      margin-top: var(--space-8);
+      width: 100%;
+      min-height: 56px;
       cursor: pointer;
+    }
+  }
+
+  @include mq(md) {
+    .contact-form {
+      gap: var(--space-10);
+    }
+
+    .contact-form__control {
+      min-height: 30px;
+      padding: var(--space-5) var(--space-12);
+      font-size: var(--type-caption-font-size);
+      line-height: 1.2;
+    }
+
+    .contact-form__control--textarea {
+      min-height: 88px;
+    }
+
+    .contact-form__submit {
+      min-height: 36px;
+    }
+  }
+
+  @include mq(lg) {
+    .contact-form {
+      gap: var(--space-14);
+    }
+
+    .contact-form__control {
+      min-height: var(--control-input-height);
+      padding: var(--control-input-padding-y) var(--control-input-padding-x);
+      font-size: var(--type-input-font-size);
+      line-height: var(--type-input-line-height);
+    }
+
+    .contact-form__control--textarea {
+      min-height: 144px;
+    }
+
+    .contact-form__submit {
+      min-height: 56px;
     }
   }
 }

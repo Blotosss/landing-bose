@@ -7,7 +7,7 @@
 
   @include mq(md) {
     .category-grid {
-      row-gap: var(--space-16);
+      row-gap: var(--space-30);
     }
   }
 }

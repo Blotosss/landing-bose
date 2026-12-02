@@ -2,9 +2,12 @@
 
 @layer components {
   .site-header {
-    position: relative;
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
     z-index: 20;
-    background: var(--color-background);
+    background: transparent;
 
     &__inner {
       display: flex;
@@ -18,17 +21,13 @@
 
   @include mq(md) {
     .site-header__inner {
-      gap: var(--space-26);
+      gap: var(--space-16);
     }
   }
 
   @include mq(lg) {
     .site-header__inner {
       min-height: 80px;
-    }
-
-    .site-actions {
-      order: 3;
     }
 
     .menu-toggle__button {

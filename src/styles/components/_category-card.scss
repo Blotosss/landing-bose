@@ -7,7 +7,7 @@
 
     &__media {
       display: grid;
-      height: 190px;
+      height: 116px;
       grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
       gap: var(--space-3);
       overflow: hidden;
@@ -29,16 +29,28 @@
       grid-row: 1;
     }
 
+    &__media--audio-sunglasses {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+
+    &__media--audio-sunglasses &__image--narrow {
+      grid-column: 1;
+    }
+
+    &__media--audio-sunglasses &__image--wide {
+      grid-column: 2;
+    }
+
     &__title {
-      margin: var(--space-18) var(--space-18) var(--space-8);
-      font-size: var(--type-medium-title-font-size);
+      margin: var(--space-18) var(--space-22) var(--space-8);
+      font-size: var(--type-product-title-font-size);
       letter-spacing: -0.02em;
     }
 
     &__link {
-      display: inline-block;
-      margin: 0 var(--space-18) var(--space-20);
-      font-size: var(--type-caption-font-size);
+      display: none;
+      margin: 0 var(--space-22) var(--space-20);
+      font-size: var(--type-small-ui-font-size);
       font-weight: 700;
       text-underline-offset: 4px;
       transition: color var(--duration-fast) ease;
@@ -54,13 +66,41 @@
 
   @include mq(md) {
     .category-card__media {
-      height: 150px;
+      height: 193px;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-14);
+    }
+
+    .category-card__media--audio-sunglasses {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+
+    .category-card__title {
+      font-size: var(--type-product-title-font-size);
     }
   }
 
   @include mq(lg) {
     .category-card__media {
       height: 200px;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: var(--space-3);
+    }
+
+    .category-card__title {
+      font-size: var(--type-medium-title-font-size);
+    }
+
+    .category-card__link {
+      display: inline-block;
+    }
+
+    .category-card__media--audio-sunglasses .category-card__image--narrow {
+      grid-column: 2;
+    }
+
+    .category-card__media--audio-sunglasses .category-card__image--wide {
+      grid-column: auto;
     }
   }
 }

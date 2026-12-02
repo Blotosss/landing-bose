@@ -2,22 +2,79 @@
 
 @layer components {
   .benefits {
-    padding-block: var(--space-64);
+    padding-top: var(--space-42);
+    padding-bottom: var(--space-40);
 
     &__intro {
-      margin-bottom: var(--space-30);
+      margin-bottom: var(--space-24);
+    }
+
+    &__content {
+      min-width: 0;
+    }
+
+    &__intro .section-heading__title {
+      max-width: 230px;
+    }
+
+    &__list {
+      display: grid;
+      gap: var(--space-8);
+      margin: 0 0 var(--space-16);
+      padding: 0;
+      list-style: none;
+    }
+
+    &__item {
+      font-size: var(--type-small-ui-font-size);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    &__text {
+      max-width: 280px;
+      margin: 0;
+      color: var(--bose-muted);
+      font-size: var(--type-caption-font-size);
+      line-height: 1.6;
     }
   }
 
   @include mq(md) {
-    .benefits {
-      padding-block: var(--space-84);
+    .benefits__intro {
+      width: 220px;
+      margin-bottom: 0;
+    }
+
+    .benefits__content {
+      padding-left: var(--space-56);
+    }
+
+    .benefits__text {
+      max-width: 280px;
     }
   }
 
   @include mq(lg) {
     .benefits {
-      padding-block: var(--space-100);
+      padding-top: var(--space-64);
+      padding-bottom: var(--space-64);
+    }
+
+    .benefits__intro {
+      width: auto;
+    }
+
+    .benefits__intro .section-heading__title {
+      max-width: 320px;
+    }
+
+    .benefits__content {
+      padding-left: var(--space-84);
+    }
+
+    .benefits__text {
+      max-width: 390px;
     }
   }
 }

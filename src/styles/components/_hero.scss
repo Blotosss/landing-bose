@@ -3,7 +3,7 @@
 @layer components {
   .hero {
     position: relative;
-    min-height: 490px;
+    min-height: 430px;
     overflow: hidden;
     background: linear-gradient(
       135deg,
@@ -28,13 +28,13 @@
     &__container {
       position: relative;
       display: grid;
-      min-height: 490px;
+      min-height: 430px;
       align-items: flex-end;
-      padding-bottom: var(--space-42);
+      padding-bottom: var(--space-24);
     }
 
     &__copy {
-      max-width: 420px;
+      max-width: 500px;
     }
 
     &__soundwave {
@@ -54,8 +54,8 @@
     }
 
     &__title {
-      max-width: 360px;
-      margin: 0 0 var(--space-22);
+      max-width: 500px;
+      margin: 0 0 var(--space-16);
       font-size: var(--hero-size);
       font-style: italic;
       font-weight: 800;
@@ -66,23 +66,28 @@
 
   @include mq(md) {
     .hero {
-      min-height: 540px;
+      min-height: 455px;
     }
 
     .hero__container {
-      min-height: 540px;
-      padding-bottom: var(--space-54);
+      min-height: 455px;
+      padding-bottom: var(--space-24);
+    }
+
+    .hero__title {
+      max-width: 320px;
+      font-size: var(--type-hero-mobile-font-size);
     }
   }
 
   @include mq(lg) {
     .hero {
-      min-height: min(680px, calc(100vh - 84px));
+      min-height: min(740px, 59vw);
     }
 
     .hero__container {
-      min-height: min(680px, calc(100vh - 84px));
-      padding-bottom: var(--space-72);
+      min-height: min(740px, 59vw);
+      padding-bottom: var(--space-32);
     }
 
     .hero__title {

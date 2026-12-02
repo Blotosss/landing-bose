@@ -1,13 +1,11 @@
 section#contacts.contact(aria-labelledby='contact-title')
   .container.contact__inner.grid
+    h2#contact-title.section-heading__title.contact__title.grid__item.grid__item--full Contact us
     .contact__copy.grid__item.grid__item--contact-main
-      p.section-heading__eyebrow Bose customer service
-      h2#contact-title.section-heading__title Contact Us
-      p.contact__text Have a question about a product or an order? Our team is here to help.
       form#contact-form.contact-form(action='#contacts', method='post', autocomplete='on')
         each field in contactFields
           .contact-form__field
-            label.contact-form__label(for=field.id)= field.label
+            label.contact-form__label.visually-hidden(for=field.id)= field.label
             if field.type === 'textarea'
               textarea.contact-form__control.contact-form__control--textarea(
                 id=field.id,
@@ -25,7 +23,7 @@ section#contacts.contact(aria-labelledby='contact-title')
                 placeholder=field.placeholder,
                 required
               )
-        button.button.button--dark.contact-form__submit(type='submit') Send message
+        button.button.button--outline.contact-form__submit(type='submit') Send
     .contact__details.grid__item.grid__item--contact-detail
       ul.contact__list(aria-label='Bose contact details')
         each contact in contactsList
