@@ -21,6 +21,10 @@ header#top.site-header
             a.site-nav__link(href=item.href)= item.label
 
     .site-actions
+      a.site-actions__link.site-actions__phone(href='tel:+12345555555')
+        svg.site-actions__icon(viewBox='0 0 24 24', aria-hidden='true')
+          use(href='#icon-phone')
+        span.site-actions__phone-number +1 234 5555-55-55
       a.site-actions__link(href='#recommended', aria-label='Search Bose products')
         svg.site-actions__icon(viewBox='0 0 24 24', aria-hidden='true')
           circle(cx='10.8', cy='10.8', r='6.5')
