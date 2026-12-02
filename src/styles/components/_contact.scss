@@ -24,8 +24,21 @@
       border-top: 1px solid var(--bose-line);
     }
 
+    &__list {
+      display: grid;
+      gap: var(--space-24);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    &__item {
+      display: grid;
+      gap: var(--space-8);
+    }
+
     &__label {
-      margin: 0 0 var(--space-10);
+      margin: 0;
       font-size: var(--type-caption-font-size);
       font-weight: 700;
       text-transform: uppercase;
@@ -33,6 +46,8 @@
     }
 
     &__link {
+      width: fit-content;
+      white-space: pre-line;
       font-size: var(--type-medium-title-font-size);
       font-weight: 600;
       text-underline-offset: 4px;
@@ -44,12 +59,6 @@
       }
 
       @include focus-ring(var(--color-border-focus), 2px, 3px);
-    }
-
-    &__note {
-      margin: var(--space-14) 0 0;
-      color: var(--bose-muted);
-      font-size: var(--type-small-ui-font-size);
     }
   }
 
@@ -67,6 +76,10 @@
       padding: var(--space-20) 0 var(--space-20) var(--space-32);
       border-top: 0;
       border-left: 1px solid var(--bose-line);
+    }
+
+    .contact__list {
+      gap: var(--space-20);
     }
   }
 

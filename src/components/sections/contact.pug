@@ -4,8 +4,35 @@ section#contacts.contact(aria-labelledby='contact-title')
       p.section-heading__eyebrow Bose customer service
       h2#contact-title.section-heading__title Contact Us
       p.contact__text Have a question about a product or an order? Our team is here to help.
-      a.button.button--dark(href='https://www.bose.com/support', target='_blank', rel='noopener') Contact Bose Support
+      form#contact-form.contact-form(action='#contacts', method='post', autocomplete='on')
+        each field in contactFields
+          .contact-form__field
+            label.contact-form__label(for=field.id)= field.label
+            if field.type === 'textarea'
+              textarea.contact-form__control.contact-form__control--textarea(
+                id=field.id,
+                name=field.name,
+                placeholder=field.placeholder,
+                required,
+                rows='5'
+              )
+            else
+              input.contact-form__control(
+                id=field.id,
+                name=field.name,
+                type=field.type,
+                autocomplete=field.autocomplete,
+                placeholder=field.placeholder,
+                required
+              )
+        button.button.button--dark.contact-form__submit(type='submit') Send message
     .contact__details.grid__item.grid__item--contact-detail
-      p.contact__label Bose customer support
-      a.contact__link(href='https://www.bose.com/support', target='_blank', rel='noopener') Get product help and answers
-      p.contact__note Free shipping and returns on orders from Bose.
+      ul.contact__list(aria-label='Bose contact details')
+        each contact in contactsList
+          li.contact__item
+            p.contact__label= contact.label
+            a.contact__link(
+              href=contact.href,
+              target=contact.external ? '_blank' : undefined,
+              rel=contact.external ? 'noopener noreferrer' : undefined
+            )= contact.value
