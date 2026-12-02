@@ -3,8 +3,8 @@
 @layer components {
   .site-actions {
     display: flex;
-    justify-content: flex-end;
-    gap: var(--space-13);
+    order: 2;
+    align-items: center;
 
     &__link {
       display: grid;
@@ -31,8 +31,10 @@
     }
 
     &__phone {
-      display: none;
+      display: flex;
       width: 28px;
+      flex: 0 0 auto;
+      align-items: center;
       justify-content: flex-start;
       gap: var(--space-8);
       overflow: hidden;
@@ -40,34 +42,28 @@
       transition:
         width var(--duration-fast) ease,
         color var(--duration-fast) ease;
-
-      &:hover,
-      &:focus-visible {
-        width: 166px;
-        color: var(--color-text-secondary);
-      }
-
-      &:active {
-        transform: scale(var(--interaction-pressed-scale));
-      }
     }
 
     &__phone-number {
       overflow: hidden;
+      font-size: var(--type-small-ui-font-size);
+      font-weight: 700;
       opacity: 0;
       white-space: nowrap;
       transition: opacity var(--duration-fast) ease;
     }
-
-    &__phone:hover &__phone-number,
-    &__phone:focus-visible &__phone-number {
-      opacity: 1;
-    }
   }
 
   @include mq(md) {
-    .site-actions__phone {
-      display: flex;
+    .site-actions__phone:hover,
+    .site-actions__phone:focus-visible {
+      width: 166px;
+      color: var(--color-text-secondary);
+    }
+
+    .site-actions__phone:hover .site-actions__phone-number,
+    .site-actions__phone:focus-visible .site-actions__phone-number {
+      opacity: 1;
     }
   }
 }

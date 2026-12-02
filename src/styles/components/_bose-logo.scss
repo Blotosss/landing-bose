@@ -5,6 +5,7 @@
     display: inline-flex;
     align-items: center;
     justify-self: center;
+    order: 1;
     color: var(--bose-black);
     font-size: 24px;
     font-weight: 800;
@@ -12,10 +13,12 @@
     line-height: 1;
     text-decoration: none;
 
+    @include focus-ring(var(--color-border-focus), 2px, 3px);
+
     &__mark {
       display: block;
-      width: 82px;
-      height: 16px;
+      width: 120px;
+      height: 15px;
       fill: currentcolor;
     }
   }

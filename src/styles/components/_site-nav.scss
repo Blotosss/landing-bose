@@ -3,6 +3,7 @@
 @layer components {
   .site-nav {
     display: none;
+    order: 2;
 
     &__list {
       display: flex;
