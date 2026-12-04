@@ -1,0 +1,70 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    height: 568px;
+    overflow: hidden;
+    background-color: var(--color-surface-hero);
+
+    @include mq(tablet) {
+      height: 992px;
+    }
+
+    @include mq(desktop) {
+      height: 720px;
+    }
+  }
+
+  .hero__picture {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .hero__content {
+    position: relative;
+    padding-bottom: 40px;
+
+    @include mq(tablet) {
+      padding-bottom: 64px;
+    }
+  }
+
+  .hero__wave {
+    width: 48px;
+    height: 58px;
+    color: var(--color-text);
+
+    @include mq(tablet) {
+      width: 63px;
+      height: 76px;
+    }
+  }
+
+  .hero__title {
+    margin-top: 16px;
+
+    @include typography(hero-mobile);
+
+    @include mq(tablet) {
+      margin-top: 40px;
+
+      @include typography(hero-tablet);
+    }
+
+    @include mq(desktop) {
+      margin-top: 32px;
+
+      @include typography(hero-desktop);
+    }
+  }
+}

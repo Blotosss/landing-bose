@@ -1,0 +1,35 @@
+//- Image logic: desktop — FILL WIDTH, tablet/mobile — FILL HEIGHT, both centred;
+//- every width gets its own crop exported from the frame (art direction).
+section.hero(aria-labelledby='hero-title')
+  +picture({
+    name: 'hero-mobile',
+    widths: [320, 640],
+    width: 320,
+    height: 568,
+    art: [
+      {
+        media: '(min-width: 1260px)',
+        name: 'hero-desktop',
+        widths: [1260, 2520],
+        width: 1260,
+        height: 720,
+      },
+      {
+        media: '(min-width: 744px)',
+        name: 'hero-tablet',
+        widths: [744, 1488],
+        width: 744,
+        height: 992,
+      },
+    ],
+    alt: 'Woman in silver Bose noise cancelling headphones looking up at the sky',
+    class: 'hero__image',
+    loading: 'eager',
+    fetchpriority: 'high',
+  }).hero__picture
+  .hero__content.container
+    +sound-wave.hero__wave
+    h1#hero-title.hero__title
+      | The world shades.
+      br
+      | Your music shines.
