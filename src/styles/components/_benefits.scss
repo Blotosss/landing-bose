@@ -1,0 +1,50 @@
+@use '../abstracts' as *;
+
+@layer components {
+  // "Why buy direct": title + list of benefits and a paragraph in two columns.
+  .benefits__inner {
+    align-items: start;
+  }
+
+  .benefits__title {
+    grid-column: 1 / -1;
+
+    @include mq(tablet) {
+      grid-column: 1 / span 3;
+    }
+
+    @include mq(desktop) {
+      grid-column: 1 / span 5;
+    }
+  }
+
+  .benefits__content {
+    grid-column: 1 / -1;
+    margin-top: 32px;
+
+    @include mq(tablet) {
+      grid-column: 4 / span 3;
+      margin-top: 0;
+    }
+
+    @include mq(desktop) {
+      grid-column: 6 / span 5;
+    }
+  }
+
+  .benefits__list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .benefits__item {
+    @include typography(body-bold);
+  }
+
+  .benefits__text {
+    margin-top: 40px;
+
+    @include typography(paragraph);
+  }
+}
