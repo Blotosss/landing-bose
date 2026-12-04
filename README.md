@@ -144,9 +144,26 @@ Hero й нижній банер виходять за сітку на всю ш�
 
 ## Якість
 
-- W3C Validator: [перевірка опублікованої сторінки](https://validator.w3.org/nu/?doc=https%3A%2F%2Fblotosss.github.io%2Flanding-bose%2F)
-- PageSpeed Insights: [звіт](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fblotosss.github.io%2Flanding-bose%2F)
+### W3C Validator
 
-Перед публікацією Lighthouse локально показав 100 / 96 / 100 / 100 (mobile і desktop).
+[Перевірка опублікованої сторінки](https://validator.w3.org/nu/?doc=https%3A%2F%2Fblotosss.github.io%2Flanding-bose%2F):
+**0 помилок і 0 попереджень**.
+
+![W3C Validator](docs/images/w3c-validator.png)
+
+### PageSpeed Insights
+
+[Звіт](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fblotosss.github.io%2Flanding-bose%2F)
+для опублікованої сторінки, усі показники в зеленій зоні:
+
+| Пристрій | Performance | Accessibility | Best Practices | SEO |
+| -------- | ----------- | ------------- | -------------- | --- |
+| Mobile   | 96          | 96            | 100            | 100 |
+| Desktop  | 100         | 96            | 100            | 100 |
+
 Accessibility знижує лише контраст сірих підписів «Phone / Email / Address» — колір
-`#9fadc2` узятий з макета.
+`#9fadc2` узятий з макета, тому залишений без змін.
+
+![PageSpeed Insights — Mobile](docs/images/pagespeed-mobile.png)
+
+![PageSpeed Insights — Desktop](docs/images/pagespeed-desktop.png)
