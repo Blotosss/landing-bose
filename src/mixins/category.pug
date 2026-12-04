@@ -1,0 +1,34 @@
+//- Asymmetric category row: wide + narrow photo (8 + 4 columns on desktop,
+//- 4 + 2 on tablet, 1 + 1 on mobile); --reversed puts the narrow one first.
+//- On mobile both photos are squares, so the wide one has its own crop.
+mixin category(category)
+  li.category.grid.grid--sub(class=category.reversed && 'category--reversed')&attributes(attributes)
+    +picture({
+      name: `${category.image}-square`,
+      widths: [260, 520],
+      sizes: 'calc(50vw - 30px)',
+      width: 260,
+      height: 260,
+      art: [
+        {
+          media: '(min-width: 744px)',
+          name: `${category.image}-wide`,
+          widths: [672, 1344],
+          sizes: '(min-width: 1260px) 672px, 53vw',
+          width: 672,
+          height: 324,
+        },
+      ],
+      alt: category.wideAlt,
+      class: 'category__image',
+    }).category__picture.category__picture--wide
+    +picture({
+      name: `${category.image}-narrow`,
+      widths: [324, 648],
+      sizes: '(min-width: 1260px) 324px, (min-width: 744px) 25vw, calc(50vw - 30px)',
+      width: 324,
+      height: 324,
+      alt: category.narrowAlt,
+      class: 'category__image',
+    }).category__picture.category__picture--narrow
+    h3.category__title= category.title

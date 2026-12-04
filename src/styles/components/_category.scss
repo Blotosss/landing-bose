@@ -1,0 +1,56 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .category__picture {
+    position: relative;
+    grid-column: span 1;
+    aspect-ratio: 1;
+    overflow: hidden;
+  }
+
+  // Tablet and desktop: the wide photo stretches to the height of the
+  // square narrow one, so both always share one row.
+  .category__picture--wide {
+    @include mq(tablet) {
+      grid-column: span 4;
+      aspect-ratio: auto;
+    }
+
+    @include mq(desktop) {
+      grid-column: span 8;
+    }
+  }
+
+  .category__picture--narrow {
+    @include mq(tablet) {
+      grid-column: span 2;
+    }
+
+    @include mq(desktop) {
+      grid-column: span 4;
+    }
+  }
+
+  .category--reversed .category__picture--narrow {
+    order: -1;
+  }
+
+  .category__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .category__title {
+    grid-column: 1 / -1;
+    margin-top: 16px;
+
+    @include typography(body-bold);
+
+    @include mq(tablet) {
+      @include typography(subheading);
+    }
+  }
+}

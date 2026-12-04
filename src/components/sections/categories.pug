@@ -1,0 +1,10 @@
+section#categories.categories.page__section(aria-labelledby='categories-title')
+  .categories__inner.container.grid
+    h2#categories-title.categories__title.section-title
+      | Browse Bose
+      br
+      | products by category
+    ul.categories__list.grid.grid--sub
+      each category in categories
+        +category(category).categories__item
+    a.categories__more.button(href='#categories') View all

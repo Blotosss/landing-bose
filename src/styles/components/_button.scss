@@ -1,0 +1,36 @@
+@use '../abstracts' as *;
+
+@layer components {
+  // Primary button (frame "Buttons & inputs"): default / hover / pressed.
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 0 #{48px - $border-button};
+
+    @include typography(button);
+
+    color: var(--color-action-text);
+    text-align: center;
+    cursor: pointer;
+    background-color: var(--color-action);
+    border: $border-button solid var(--color-action);
+    border-radius: $radius-pill;
+    transition:
+      color $transition,
+      background-color $transition,
+      border-color $transition;
+
+    &:hover {
+      color: var(--color-action);
+      background-color: transparent;
+    }
+
+    &:active {
+      color: var(--color-action-text);
+      background-color: var(--color-action-pressed);
+      border-color: var(--color-action-pressed);
+    }
+  }
+}

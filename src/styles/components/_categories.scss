@@ -1,0 +1,27 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .categories__title {
+    @include centered-columns;
+  }
+
+  .categories__list {
+    row-gap: var(--space-rows-mobile);
+    margin-top: var(--space-title-to-content-mobile);
+
+    @include mq(tablet) {
+      row-gap: var(--space-rows);
+      margin-top: var(--space-title-to-content);
+    }
+  }
+
+  .categories__more {
+    @include narrow-centered-columns;
+
+    margin-top: var(--space-rows-mobile);
+
+    @include mq(tablet) {
+      margin-top: var(--space-rows);
+    }
+  }
+}
