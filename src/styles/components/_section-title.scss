@@ -1,0 +1,21 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .section-title {
+    @include typography(heading-mobile);
+
+    text-align: center;
+
+    @include mq(tablet) {
+      @include typography(heading-tablet);
+    }
+
+    @include mq(desktop) {
+      @include typography(heading-desktop);
+    }
+  }
+
+  .section-title--start {
+    text-align: start;
+  }
+}

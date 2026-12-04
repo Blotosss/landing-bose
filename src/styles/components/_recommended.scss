@@ -1,0 +1,29 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .recommended__title {
+    @include centered-columns;
+  }
+
+  .recommended__list {
+    row-gap: 40px;
+    margin-top: var(--space-title-to-content-mobile);
+
+    @include mq(tablet) {
+      margin-top: var(--space-title-to-content);
+    }
+  }
+
+  // 1 card per row on 320, 4 centred columns on 744, three cards of 4 on 1260.
+  .recommended__item {
+    grid-column: 1 / -1;
+
+    @include mq(tablet) {
+      grid-column: 2 / span 4;
+    }
+
+    @include mq(desktop) {
+      grid-column: span 4;
+    }
+  }
+}

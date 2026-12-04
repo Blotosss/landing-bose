@@ -1,0 +1,9 @@
+section#recommended.recommended.page__section.page__section--after-hero(
+  aria-labelledby='recommended-title'
+)
+  .recommended__inner.container.grid
+    h2#recommended-title.recommended__title.section-title Recommended
+    ul.recommended__list.grid.grid--sub
+      each product in products
+        li.recommended__item
+          +product-card(product)

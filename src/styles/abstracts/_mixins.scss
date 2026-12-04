@@ -40,3 +40,29 @@
   outline: 2px solid var(--color-text);
   outline-offset: $offset;
 }
+
+// Centred section titles take 2 / 4 / 6 grid columns (frames 320 / 744 / 1260).
+@mixin centered-columns {
+  grid-column: 1 / -1;
+
+  @include mq(tablet) {
+    grid-column: 2 / span 4;
+  }
+
+  @include mq(desktop) {
+    grid-column: 4 / span 6;
+  }
+}
+
+// Narrow centred blocks (cards on tablet, buttons): 2 / 4 / 4 columns.
+@mixin narrow-centered-columns {
+  grid-column: 1 / -1;
+
+  @include mq(tablet) {
+    grid-column: 2 / span 4;
+  }
+
+  @include mq(desktop) {
+    grid-column: 5 / span 4;
+  }
+}
