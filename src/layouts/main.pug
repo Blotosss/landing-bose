@@ -3,7 +3,20 @@ html(lang='en')
   head
     meta(charset='UTF-8')
     meta(name='viewport', content='width=device-width, initial-scale=1')
-    title Bose
+    title Bose — The world shades. Your music shines.
+    meta(
+      name='description',
+      content='Bose speakers, headphones and audio sunglasses. Free 2-day shipping and returns, 90-day risk-free trial and world class customer service.'
+    )
+    meta(name='theme-color', content='#e8eff9')
+    link(rel='icon', type='image/svg+xml', href='/landing-bose/favicon.svg')
+    link(rel='preconnect', href='https://fonts.googleapis.com')
+    link(rel='preconnect', href='https://fonts.gstatic.com', crossorigin)
+    link(
+      rel='stylesheet',
+      href='https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,800&display=swap'
+    )
+    block head
     link(rel='stylesheet', href='/src/styles/main.scss')
-  body
+  body.page
     block content

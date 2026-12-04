@@ -27,19 +27,10 @@ mixin icon(name)
           d='M19.19 6.42a1.14 1.14 0 0 0-1.61-1.61L12 10.39 6.42 4.81a1.14 1.14 0 0 0-1.61 1.61L10.39 12l-5.58 5.58a1.14 1.14 0 0 0 1.61 1.61L12 13.61l5.58 5.58a1.14 1.14 0 0 0 1.61-1.61L13.61 12l5.58-5.58Z'
         )
 
+//- Bars of the "Sound waves" group: [x, y, height] in a 63 x 76 box.
+- const soundWaveBars = [[0, 33, 10], [6, 28, 20], [12, 25, 26], [18, 16, 44], [24, 22, 32], [30, 6, 64], [36, 0, 76], [42, 16, 44], [48, 23, 30], [54, 27, 22], [60, 33, 10]];
+
 mixin sound-wave
   svg(viewBox='0 0 63 76', fill='currentColor', aria-hidden='true', focusable='false')&attributes(attributes)
-    each bar in [
-  [0, 33, 10],
-  [6, 28, 20],
-  [12, 25, 26],
-  [18, 16, 44],
-  [24, 22, 32],
-  [30, 6, 64],
-  [36, 0, 76],
-  [42, 16, 44],
-  [48, 23, 30],
-  [54, 27, 22],
-  [60, 33, 10],
-]
+    each bar in soundWaveBars
       rect(x=bar[0], y=bar[1], width='3', height=bar[2], rx='1.5')

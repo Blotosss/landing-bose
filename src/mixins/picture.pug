@@ -1,0 +1,52 @@
+//- Responsive picture: AVIF + WebP + JPG fallback, srcset/sizes, and
+//- optional art direction (another crop for a media query).
+//-
+//- +picture({
+//-   name: 'hero-mobile', widths: [320, 640], sizes: '100vw',
+//-   art: [{ media: '(min-width: 744px)', name: 'hero-tablet', widths: [744, 1488] }],
+//-   alt: '', width: 320, height: 568, class: 'hero__image', loading: 'eager',
+//- })
+mixin picture(options)
+  - const path = imagesPath;
+  - const srcset = (name, widths, ext) => widths.map((w) => `${path}${name}-${w}.${ext} ${w}w`).join(', ');
+  - const sizes = options.sizes || '100vw';
+  - const fallbackWidth = options.widths[0];
+  picture&attributes(attributes)
+    each source in options.art || []
+      source(
+        media=source.media,
+        type='image/avif',
+        srcset=srcset(source.name, source.widths, 'avif'),
+        sizes=source.sizes || sizes,
+        width=source.width,
+        height=source.height
+      )
+      source(
+        media=source.media,
+        type='image/webp',
+        srcset=srcset(source.name, source.widths, 'webp'),
+        sizes=source.sizes || sizes,
+        width=source.width,
+        height=source.height
+      )
+      source(
+        media=source.media,
+        srcset=srcset(source.name, source.widths, 'jpg'),
+        sizes=source.sizes || sizes,
+        width=source.width,
+        height=source.height
+      )
+    source(type='image/avif', srcset=srcset(options.name, options.widths, 'avif'), sizes=sizes)
+    source(type='image/webp', srcset=srcset(options.name, options.widths, 'webp'), sizes=sizes)
+    img(
+      class=options.class,
+      src=`${path}${options.name}-${fallbackWidth}.jpg`,
+      srcset=srcset(options.name, options.widths, 'jpg'),
+      sizes=sizes,
+      alt=options.alt,
+      width=options.width,
+      height=options.height,
+      loading=options.loading || 'lazy',
+      fetchpriority=options.fetchpriority,
+      decoding=options.loading === 'eager' ? 'sync' : 'async'
+    )

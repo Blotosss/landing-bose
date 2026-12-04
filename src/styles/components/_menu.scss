@@ -1,0 +1,73 @@
+@use '../abstracts' as *;
+
+@layer components {
+  // Full-screen overlay (frames "Menu (320 / 744 / 1260)"), opened by the
+  // header checkbox. Hidden with visibility so its links are out of the tab order.
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow-y: auto;
+    visibility: hidden;
+    background-color: var(--color-surface-menu);
+    opacity: 0;
+    transition:
+      opacity $transition,
+      visibility $transition;
+  }
+
+  .menu__inner {
+    padding-top: 104px;
+    padding-bottom: 40px;
+
+    @include mq(tablet) {
+      padding-top: 152px;
+    }
+  }
+
+  .menu__list {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+    align-items: flex-start;
+  }
+
+  .menu__link {
+    display: inline-block;
+    padding-bottom: 8px;
+
+    @include typography(menu-link);
+
+    border-bottom: 1px solid transparent;
+    transition: border-color $transition;
+
+    &:hover {
+      border-bottom-color: currentcolor;
+    }
+  }
+
+  .menu__contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+    margin-top: 31px;
+  }
+
+  .menu__phone {
+    @include typography(button);
+  }
+
+  .menu__cta {
+    padding-bottom: 8px;
+
+    @include typography(caps-small);
+
+    border-bottom: 1px solid currentcolor;
+    transition: border-color $transition;
+
+    &:hover {
+      border-bottom-color: transparent;
+    }
+  }
+}

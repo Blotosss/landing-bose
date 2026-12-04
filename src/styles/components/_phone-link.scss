@@ -1,0 +1,37 @@
+@use '../abstracts' as *;
+
+@layer components {
+  // Phone icon; the number slides in next to it on hover (frame "Header Hovers").
+  .phone-link {
+    position: relative;
+    display: block;
+    color: var(--color-text);
+  }
+
+  .phone-link__icon {
+    width: 100%;
+    height: 100%;
+  }
+
+  .phone-link__number {
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 8px);
+
+    @include typography(caps-small);
+
+    white-space: nowrap;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity $transition,
+      visibility $transition;
+    translate: 0 -50%;
+  }
+
+  .phone-link:hover .phone-link__number,
+  .phone-link:focus-visible .phone-link__number {
+    visibility: visible;
+    opacity: 1;
+  }
+}

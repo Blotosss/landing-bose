@@ -1,0 +1,41 @@
+@use '../abstracts' as *;
+
+@layer components {
+  // Burger / close toggle. The hover state is the same icon with the
+  // top and bottom lines shortened (frame "Icons & Logo").
+  .burger {
+    display: block;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .burger__icon {
+    width: 100%;
+    height: 100%;
+  }
+
+  .burger__icon--close {
+    display: none;
+  }
+
+  .burger__line {
+    stroke-dasharray: 16 24;
+    transition: stroke-dasharray $transition;
+  }
+
+  .burger:hover .burger__line--top {
+    stroke-dasharray: 11 24;
+  }
+
+  .burger:hover .burger__line--bottom {
+    stroke-dasharray: 7 24;
+  }
+
+  :checked ~ .burger .burger__icon--open {
+    display: none;
+  }
+
+  :checked ~ .burger .burger__icon--close {
+    display: block;
+  }
+}

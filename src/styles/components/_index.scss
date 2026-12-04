@@ -1,1 +1,7 @@
 // One BEM block = one partial, every partial wraps its rules in @layer components.
+@use 'page';
+@use 'logo';
+@use 'phone-link';
+@use 'burger';
+@use 'menu';
+@use 'header';

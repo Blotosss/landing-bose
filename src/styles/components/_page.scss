@@ -1,0 +1,26 @@
+@use '../abstracts' as *;
+
+@layer components {
+  // The page sets the outer spacing of its sections (BEM mixes), the
+  // sections themselves never set their own margins.
+  .page__section {
+    margin-top: var(--space-section-mobile);
+
+    @include mq(tablet) {
+      margin-top: var(--space-section);
+    }
+  }
+
+  .page__section--after-hero {
+    margin-top: var(--space-hero-to-section-mobile);
+
+    @include mq(tablet) {
+      margin-top: var(--space-section);
+    }
+  }
+
+  // No page scroll under the open menu.
+  .page:has(.header__toggle:checked) {
+    overflow: hidden;
+  }
+}
