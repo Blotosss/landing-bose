@@ -9,6 +9,12 @@ mixin product-card(product)
       alt: product.alt,
       class: 'product-card__image',
     }).product-card__picture
-    h3.product-card__title= product.title
+    if product.titleBreak
+      h3.product-card__title
+        | #{ product.titleBreak }
+        br.product-card__break
+        | #{ product.title.slice(product.titleBreak.length) }
+    else
+      h3.product-card__title= product.title
     p.product-card__category= product.category
     p.product-card__price= product.price
