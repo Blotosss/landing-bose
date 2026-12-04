@@ -10,6 +10,15 @@
     ],
     "max-nesting-depth": 3,
     "selector-max-id": 0,
-    "declaration-no-important": true
-  }
+    "declaration-no-important": true,
+    "scss/at-rule-no-unknown": [true, { "ignoreAtRules": ["layer"] }]
+  },
+  "overrides": [
+    {
+      "files": ["src/styles/layout/**/*.scss", "src/styles/components/**/*.scss"],
+      "rules": {
+        "selector-max-type": [0, { "message": "Без тегових селекторів у блоках" }]
+      }
+    }
+  ]
 }
