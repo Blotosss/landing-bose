@@ -1,0 +1,3 @@
+// Cascade layer order, declared once. Sass does not allow CSS rules before
+// @use, so main.scss loads this partial first.
+@layer reset, base, layout, components, utilities;

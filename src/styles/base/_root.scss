@@ -1,0 +1,36 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+// Design tokens exposed as CSS custom properties.
+@layer base {
+  :root {
+    @each $name, $value in $colors {
+      --color-#{$name}: #{$value};
+    }
+
+    --font-base: #{$font-family-base};
+    --grid-max-width: #{$grid-max-width};
+
+    @each $name, $value in $space {
+      --space-#{$name}: #{$value};
+    }
+
+    // The grid parameters switch with the breakpoint, everything that uses
+    // the grid reads them from here.
+    @each $prop, $value in map.get($grid, mobile) {
+      --grid-#{$prop}: #{$value};
+    }
+
+    @include mq(tablet) {
+      @each $prop, $value in map.get($grid, tablet) {
+        --grid-#{$prop}: #{$value};
+      }
+    }
+
+    @include mq(desktop) {
+      @each $prop, $value in map.get($grid, desktop) {
+        --grid-#{$prop}: #{$value};
+      }
+    }
+  }
+}

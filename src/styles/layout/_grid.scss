@@ -1,0 +1,29 @@
+@layer layout {
+  // Modular grid: 2 / 6 / 12 columns, the parameters come from :root tokens.
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+  }
+
+  // Nested lists keep the columns of the parent grid.
+  .grid--sub {
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+  }
+
+  // Debug mode: highlights the columns to check the layout against Figma.
+  .grid--debug {
+    --grid-column-width: calc(
+      (100% - (var(--grid-columns) - 1) * var(--grid-gutter)) / var(--grid-columns)
+    );
+
+    background-image: repeating-linear-gradient(
+      to right,
+      rgb(255 0 0 / 10%) 0 var(--grid-column-width),
+      transparent var(--grid-column-width) calc(var(--grid-column-width) + var(--grid-gutter))
+    );
+    background-clip: content-box;
+    background-origin: content-box;
+  }
+}

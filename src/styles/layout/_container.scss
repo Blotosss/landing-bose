@@ -1,0 +1,10 @@
+@layer layout {
+  // Content area: 1260px max width with the grid margins as side padding,
+  // so the columns are 1020px wide on desktop and centred on wider screens.
+  .container {
+    width: 100%;
+    max-width: var(--grid-max-width);
+    padding-inline: var(--grid-margin);
+    margin-inline: auto;
+  }
+}

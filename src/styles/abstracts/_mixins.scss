@@ -1,6 +1,7 @@
 @use 'sass:map';
 @use 'variables' as *;
 
+// Mobile-first media query: @include mq(tablet) { ... }
 @mixin mq($bp) {
   @if map.has-key($breakpoints, $bp) {
     @media (min-width: map.get($breakpoints, $bp)) {
@@ -11,11 +12,14 @@
   }
 }
 
+// Prints a text style from the $typography map.
 @mixin typography($name) {
-  $styles: map.get($typography, $name);
+  @if not map.has-key($typography, $name) {
+    @error 'Unknown text style `#{$name}`.';
+  }
 
-  @each $prop, $val in $styles {
-    #{$prop}: #{$val};
+  @each $prop, $value in map.get($typography, $name) {
+    #{$prop}: $value;
   }
 }
 
@@ -31,31 +35,8 @@
   border: 0;
 }
 
-@mixin flex-center {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* -------------------------------------------------
-   Focus‑ring mixin – adds an accessible focus outline.
-   Parameters:
-     $color  – кольоровий параметр (за замовчуванням – CSS‑змінна --color-teal)
-     $width  – товщина, за замовчуванням 2px
-     $offset – відступ, за замовчуванням 0
-   Використовується лише в :focus-visible, щоб не відображати контур при клацанні миші.
-------------------------------------------------- */
-@mixin focus-ring($color: var(--color-teal), $width: 2px, $offset: 0) {
-  &:focus-visible {
-    outline: $width solid $color;
-    outline-offset: $offset;
-
-    @media (forced-colors: active) {
-      outline-color: CanvasText;
-    }
-  }
-}
-
-@mixin block-space($side, $size) {
-  margin-block-#{$side}: $size;
+// Keyboard focus (not in the mockup): a dark ring in the style of the outlined button.
+@mixin focus-ring($offset: 4px) {
+  outline: 2px solid var(--color-text);
+  outline-offset: $offset;
 }

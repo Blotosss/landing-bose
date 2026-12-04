@@ -1,139 +1,51 @@
+// Design tokens taken from the Figma page "v2 Bose" (Dev Mode / Inspect).
+
+// Breakpoints = widths of the layout frames (mobile first: 320 is the base).
+$breakpoints: (
+  tablet: 744px,
+  desktop: 1260px,
+);
+
+// Modular grid (frames "Grid" + "Info").
+$grid-max-width: 1260px;
+$grid: (
+  mobile: (
+    columns: 2,
+    gutter: 20px,
+    margin: 20px,
+  ),
+  tablet: (
+    columns: 6,
+    gutter: 24px,
+    margin: 72px,
+  ),
+  desktop: (
+    columns: 12,
+    gutter: 24px,
+    margin: 120px,
+  ),
+);
+
+// Colours.
 $colors: (
-  background: #fff,
-  text-primary: #171717,
-  text-secondary: #6b6b6b,
+  text: #292929,
+  text-secondary: #3e3e3e,
   text-muted: #9fadc2,
-  text-subtle: #8b8b8b,
-  text-footer: #9f9f9f,
-  text-footer-link: #e5e5e5,
-  text-placeholder: #7e7e83,
-  text-inverse: #fff,
+  placeholder: #7e7e83,
+  background: #fff,
   surface-input: #f8f8fa,
   surface-menu: #e8eff9,
-  surface-paper: #f4f4f4,
-  surface-hero: #e8edf2,
-  surface-footer: #d9d9d9,
-  footer-overlay: rgb(0 0 0 / 14%),
-  action-default: #080808,
-  action-pressed: #111,
-  border-default: #dedede,
+  surface-hero: #dfe7f1,
   border-hover: #d5d7de,
-  border-focus: #080808,
-  error: #b42318,
-  icon-black: #000,
+  action: #292929,
+  action-pressed: #111,
+  action-text: #fff,
+  error: #c0392b,
 );
+
+// Typography.
 $font-family-base: ('Inter', arial, sans-serif);
-$font-weights: (
-  regular: 400,
-  bold: 700,
-  extra-bold: 800,
-);
 $typography: (
-  small-label: (
-    font-size: 11px,
-    font-weight: 700,
-    font-style: normal,
-    line-height: 1.4,
-    letter-spacing: 0,
-  ),
-  small-ui: (
-    font-size: 13px,
-    font-weight: 600,
-    font-style: normal,
-    line-height: 1.4,
-    letter-spacing: 0,
-  ),
-  caption: (
-    font-size: 12px,
-    font-weight: 400,
-    font-style: normal,
-    line-height: 1.4,
-    letter-spacing: 0,
-  ),
-  product-title: (
-    font-size: 14px,
-    font-weight: 700,
-    font-style: normal,
-    line-height: 1.35,
-    letter-spacing: 0,
-  ),
-  benefit-title: (
-    font-size: 15px,
-    font-weight: 700,
-    font-style: normal,
-    line-height: 1.3,
-    letter-spacing: 0,
-  ),
-  medium-title: (
-    font-size: 17px,
-    font-weight: 600,
-    font-style: normal,
-    line-height: 1.4,
-    letter-spacing: 0,
-  ),
-  menu-title: (
-    font-size: 18px,
-    font-weight: 600,
-    font-style: normal,
-    line-height: 1.4,
-    letter-spacing: 0,
-  ),
-  logo-display: (
-    font-size: 24px,
-    font-weight: 800,
-    font-style: normal,
-    line-height: 1,
-    letter-spacing: 0,
-  ),
-  footer-display: (
-    font-size: 40px,
-    font-weight: 700,
-    font-style: normal,
-    line-height: 1.1,
-    letter-spacing: 0,
-  ),
-  section-heading-min: (
-    font-size: 27px,
-    font-weight: 700,
-    font-style: normal,
-    line-height: 1.08,
-    letter-spacing: 0,
-  ),
-  section-heading-max: (
-    font-size: 38px,
-    font-weight: 700,
-    font-style: normal,
-    line-height: 1.08,
-    letter-spacing: 0,
-  ),
-  hero-fluid-min: (
-    font-size: 35px,
-    font-weight: 700,
-    font-style: normal,
-    line-height: 0.98,
-    letter-spacing: 0,
-  ),
-  hero-fluid-max: (
-    font-size: 58px,
-    font-weight: 700,
-    font-style: normal,
-    line-height: 0.98,
-    letter-spacing: 0,
-  ),
-  hero-display-large: (
-    font-size: 64px,
-    font-weight: 700,
-    font-style: normal,
-    line-height: 0.98,
-    letter-spacing: 0,
-  ),
-  footer-display-min: (
-    font-size: 24px,
-    font-weight: 700,
-    font-style: normal,
-    line-height: 1.1,
-    letter-spacing: 0,
-  ),
   hero-mobile: (
     font-size: 32px,
     font-weight: 800,
@@ -158,178 +70,85 @@ $typography: (
   heading-mobile: (
     font-size: 32px,
     font-weight: 700,
-    font-style: normal,
     line-height: 1,
     letter-spacing: -1.5px,
   ),
   heading-tablet: (
     font-size: 40px,
     font-weight: 700,
-    font-style: normal,
     line-height: 1,
     letter-spacing: -1.5px,
   ),
   heading-desktop: (
     font-size: 48px,
     font-weight: 700,
-    font-style: normal,
     line-height: 1,
     letter-spacing: -1.5px,
   ),
-  category: (
+  subheading: (
     font-size: 24px,
     font-weight: 700,
-    font-style: normal,
     line-height: 1.4,
-    letter-spacing: 0,
-  ),
-  body: (
-    font-size: 16px,
-    font-weight: 400,
-    font-style: normal,
-    line-height: 1.4,
-    letter-spacing: 0,
-  ),
-  body-long: (
-    font-size: 16px,
-    font-weight: 400,
-    font-style: normal,
-    line-height: 27px,
-    letter-spacing: 0,
   ),
   body-bold: (
     font-size: 16px,
     font-weight: 700,
-    font-style: normal,
     line-height: 1.4,
-    letter-spacing: 0,
+  ),
+  body: (
+    font-size: 16px,
+    font-weight: 400,
+    line-height: 1.4,
+  ),
+  paragraph: (
+    font-size: 16px,
+    font-weight: 400,
+    line-height: 27px,
   ),
   button: (
     font-size: 16px,
     font-weight: 700,
-    font-style: normal,
     line-height: 27px,
-    letter-spacing: 0,
   ),
   input: (
     font-size: 14px,
     font-weight: 400,
-    font-style: normal,
     line-height: 20px,
-    letter-spacing: 0,
   ),
-  contact-label: (
+  label: (
     font-size: 14px,
     font-weight: 400,
-    font-style: normal,
     line-height: 1.4,
-    letter-spacing: 0,
   ),
-  navigation: (
+  menu-link: (
     font-size: 22px,
     font-weight: 700,
-    font-style: normal,
     line-height: 22px,
     letter-spacing: 2px,
+    text-transform: uppercase,
   ),
-  call-to-order: (
+  caps-small: (
     font-size: 12px,
     font-weight: 700,
-    font-style: normal,
     line-height: 16px,
     letter-spacing: 2px,
+    text-transform: uppercase,
   ),
 );
-$spacing: (
-  0: 0,
-  1: 1px,
-  3: 3px,
-  5: 5px,
-  8: 8px,
-  7: 7px,
-  9: 9px,
-  10: 10px,
-  12: 12px,
-  13: 13px,
-  14: 14px,
-  16: 16px,
-  18: 18px,
-  20: 20px,
-  22: 22px,
-  24: 24px,
-  25: 25px,
-  26: 26px,
-  28: 28px,
-  30: 30px,
-  32: 32px,
-  34: 34px,
-  36: 36px,
-  40: 40px,
-  42: 42px,
-  48: 48px,
-  54: 54px,
-  56: 56px,
-  64: 64px,
-  72: 72px,
-  84: 84px,
-  96: 96px,
-  100: 100px,
-  120: 120px,
+
+// Vertical rhythm between and inside sections.
+$space: (
+  section-mobile: 96px,
+  section: 120px,
+  hero-to-section-mobile: 64px,
+  title-to-content-mobile: 48px,
+  title-to-content: 64px,
+  rows-mobile: 40px,
+  rows: 64px,
 );
-$radii: (
-  none: 0,
-  decorative: 2px,
-  textarea: 16px,
-  control: 40px,
-  pill: 999px,
-);
-$shadows: (
-  ui: none,
-  mobile-menu: 0 16px 28px rgb(0 0 0 / 10%),
-);
-$reference-shadows: (
-  cursor: 0 1px 4px 0 rgb(0 0 0 / 25%),
-);
-$controls: (
-  input-height: 48px,
-  button-height: 56px,
-  input-padding-x: 16px,
-  input-padding-y: 14px,
-  button-padding-x: 48px,
-  border-width: 1px,
-  button-hover-border-width: 3px,
-);
-$design-widths: (
-  mobile: 320px,
-  tablet: 744px,
-  desktop: 1260px,
-);
-$breakpoints: (
-  md: 744px,
-  tablet: 744px,
-  lg: 1260px,
-  desktop: 1260px,
-);
-$grids: (
-  mobile: (
-    columns: 2,
-    gutter: 20px,
-    margin: 20px,
-    reference-content-width: 280px,
-    reference-column-width: 130px,
-  ),
-  tablet: (
-    columns: 6,
-    gutter: 24px,
-    margin: 72px,
-    reference-content-width: 600px,
-    reference-column-width: 80px,
-  ),
-  desktop: (
-    columns: 12,
-    gutter: 24px,
-    margin: 120px,
-    reference-content-width: 1020px,
-    reference-column-width: 63px,
-  ),
-);
+
+// Shapes.
+$radius-pill: 40px;
+$radius-textarea: 16px;
+$border-button: 3px;
+$transition: 0.2s ease;

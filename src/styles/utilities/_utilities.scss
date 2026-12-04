@@ -1,0 +1,8 @@
+@use '../abstracts' as *;
+
+@layer utilities {
+  // Wins over any component rule thanks to the layer order, not specificity.
+  .visually-hidden {
+    @include visually-hidden;
+  }
+}
