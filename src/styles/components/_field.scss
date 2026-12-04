@@ -1,0 +1,48 @@
+@use '../abstracts' as *;
+
+@layer components {
+  // Input / textarea (frame "Buttons & inputs"): default, hover,
+  // active-focus and filled states. The border is an inset shadow so the
+  // states never shift the layout.
+  .field {
+    display: block;
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+
+    @include typography(input);
+
+    color: var(--color-text);
+    background-color: var(--color-surface-input);
+    border: 0;
+    border-radius: $radius-pill;
+    outline: none;
+    box-shadow: inset 0 0 0 1px transparent;
+    transition: box-shadow $transition;
+
+    &::placeholder {
+      color: var(--color-placeholder);
+      opacity: 1;
+    }
+
+    &:hover {
+      box-shadow: inset 0 0 0 1px var(--color-border-hover);
+    }
+
+    &:focus-visible {
+      box-shadow: inset 0 0 0 1px var(--color-text);
+    }
+
+    &:user-invalid {
+      box-shadow: inset 0 0 0 1px var(--color-error);
+    }
+  }
+
+  .field--textarea {
+    height: 148px;
+    min-height: 148px;
+    padding: 14px 16px;
+    resize: vertical;
+    border-radius: $radius-textarea;
+  }
+}

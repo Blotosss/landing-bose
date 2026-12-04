@@ -3,7 +3,8 @@
 @layer components {
   // The page sets the outer spacing of its sections (BEM mixes), the
   // sections themselves never set their own margins.
-  .page__section {
+  .page__section,
+  .page__footer {
     margin-top: var(--space-section-mobile);
 
     @include mq(tablet) {

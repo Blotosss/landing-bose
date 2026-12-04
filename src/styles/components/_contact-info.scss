@@ -1,0 +1,33 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .contact-info__list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .contact-info__label {
+    @include typography(label);
+
+    color: var(--color-text-muted);
+  }
+
+  .contact-info__value {
+    margin-top: 8px;
+
+    @include typography(body);
+
+    color: var(--color-text-secondary);
+  }
+
+  .contact-info__link {
+    transition: color $transition;
+
+    &:hover {
+      color: var(--color-text);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+}

@@ -1,0 +1,12 @@
+@layer components {
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .contact-form__submit {
+    width: 100%;
+    margin-top: 16px;
+  }
+}

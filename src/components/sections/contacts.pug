@@ -1,0 +1,47 @@
+section#contacts.contacts.page__section(aria-labelledby='contacts-title')
+  .contacts__inner.container.grid
+    h2#contacts-title.contacts__title.section-title Contact us
+    //- No backend: the form is validated by HTML and submitted to a stub.
+    form.contacts__form.contact-form(action='#contacts', method='get')
+      label.visually-hidden(for='contact-name') Name
+      input#contact-name.contact-form__field.field(
+        type='text',
+        name='name',
+        placeholder='Name',
+        autocomplete='name',
+        minlength='2',
+        required
+      )
+      label.visually-hidden(for='contact-email') Email
+      input#contact-email.contact-form__field.field(
+        type='email',
+        name='email',
+        placeholder='Email',
+        autocomplete='email',
+        required
+      )
+      label.visually-hidden(for='contact-message') Message
+      textarea#contact-message.contact-form__field.field.field--textarea(
+        name='message',
+        placeholder='Message',
+        rows='5',
+        required
+      )
+      button.contact-form__submit.button(type='submit') Send
+    address.contacts__info.contact-info
+      dl.contact-info__list
+        .contact-info__group
+          dt.contact-info__label Phone
+          dd.contact-info__value
+            a.contact-info__link(href=contacts.phoneHref)= contacts.phone
+        .contact-info__group
+          dt.contact-info__label Email
+          dd.contact-info__value
+            a.contact-info__link(href=`mailto:${contacts.email}`)= contacts.email
+        .contact-info__group
+          dt.contact-info__label Address
+          dd.contact-info__value
+            each line, index in contacts.address
+              if index
+                br
+              | #{ line }
