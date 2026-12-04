@@ -2,59 +2,64 @@ import sharp from 'sharp';
 import { readdir, mkdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 
+// Sources are exported from Figma at 2x (raw-images is ignored by git),
+// the optimized responsive set goes to public/images.
 const SRC = 'raw-images';
-const OUT = 'src/assets/images';
+const OUT = 'public/images';
 
+// Widths are the 1x and 2x sizes the image takes in the 320 / 744 / 1260 layouts.
 const PRESETS = [
-  { match: ['hero-bg', 'footer-bg'], widths: [640, 1260, 2520] },
-  { match: ['product-'], widths: [400, 800] },
-  {
-    match: ['category-headphones-1', 'category-speakers-1', 'category-sunglasses-2'],
-    widths: [400, 680, 1360],
-  },
-  {
-    match: ['category-headphones-2', 'category-speakers-2', 'category-sunglasses-1'],
-    widths: [200, 400, 800],
-  },
+  { match: ['hero-desktop'], widths: [1260, 2520] },
+  { match: ['hero-tablet'], widths: [744, 1488] },
+  { match: ['hero-mobile'], widths: [320, 640] },
+  { match: ['banner'], widths: [744, 1260, 1816] },
+  { match: ['product-'], widths: [392, 784] },
+  { match: ['category-', 'wide'], all: true, widths: [672, 1344] },
+  { match: ['category-', 'narrow'], all: true, widths: [324, 648] },
+  { match: ['category-', 'square'], all: true, widths: [260, 520] },
 ];
 
-const DEFAULT = { widths: [400, 800] };
-
 const FORMATS = {
-  avif: (img) => img.avif({ quality: 50 }),
-  webp: (img) => img.webp({ quality: 78 }),
-  jpg: (img) => img.jpeg({ quality: 80, mozjpeg: true }),
+  avif: (img) => img.avif({ quality: 55 }),
+  webp: (img) => img.webp({ quality: 80 }),
+  jpg: (img) => img.jpeg({ quality: 82, mozjpeg: true }),
 };
+
+const findPreset = (name) =>
+  PRESETS.find((preset) =>
+    preset.all
+      ? preset.match.every((part) => name.includes(part))
+      : preset.match.some((prefix) => name.startsWith(prefix))
+  ) ?? { widths: [800] };
 
 await mkdir(OUT, { recursive: true });
 
-const files = (await readdir(SRC)).filter((f) => /\.(jpe?g|png)$/i.test(f));
+const files = (await readdir(SRC)).filter((file) => /\.(jpe?g|png)$/i.test(file));
 
 let rawTotal = 0;
 let optTotal = 0;
 
 for (const file of files) {
-  const rawName = path.parse(file).name;
-  const name = rawName.toLowerCase();
+  const name = path.parse(file).name.toLowerCase();
   const inputPath = path.join(SRC, file);
 
   rawTotal += (await stat(inputPath)).size;
 
-  const preset = PRESETS.find((p) => p.match.some((prefix) => name.startsWith(prefix))) ?? DEFAULT;
-  const { width: srcWidth, height: srcHeight } = await sharp(inputPath).metadata();
+  const { widths } = findPreset(name);
+  const { width: srcWidth } = await sharp(inputPath).metadata();
 
-  for (const width of preset.widths) {
-    if (width > srcWidth) {
-      continue;
-    }
-
-    const height = Math.round((width / srcWidth) * srcHeight);
-
+  for (const width of widths.filter((size) => size <= srcWidth)) {
     for (const [ext, encode] of Object.entries(FORMATS)) {
       const outPath = path.join(OUT, `${name}-${width}.${ext}`);
-      const img = sharp(inputPath).resize({ width, height, fit: 'cover' });
+      // Product shots are transparent PNGs: flatten them onto the page background.
+      const img = sharp(inputPath).flatten({ background: '#ffffff' }).resize({ width });
+
       await encode(img).toFile(outPath);
       optTotal += (await stat(outPath)).size;
     }
   }
 }
+
+const toKb = (bytes) => `${Math.round(bytes / 1024)} KB`;
+
+console.log(`Images: ${files.length}, source ${toKb(rawTotal)} -> optimized ${toKb(optTotal)}`);
